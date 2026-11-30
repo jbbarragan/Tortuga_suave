@@ -1,0 +1,10 @@
+INVENTARIO DE DEPENDENCIAS
+Reporte: HTML/CSS/JS sin bundler. Copias vendorizadas incluidas.
+marked 12.0.2 (cabecera del archivo).
+Three.js: consultar REVISION de assets/vendor/three.min.js; hash en manifiesto.
+STLLoader y OrbitControls: copias incluidas; sin versión independiente declarada.
+Servidor: Python 3, biblioteca estándar (sin pip para servir).
+Firmware: Arduino-ESP32 3.x según comentario del fuente; versión exacta no registrada.
+Cinemática: MATLAB, versión original no registrada.
+Python científico: numpy, scipy, Pillow, matplotlib; FFmpeg para video. Versiones originales no registradas.
+Registrar en la entrega final: python --version, python -m pip freeze, ffmpeg -version y versión del core ESP32 seleccionada.

@@ -1,0 +1,5 @@
+﻿subsistema,componente,cantidad,material_o_parte,dimensiones_o_valor,proveedor,version,estado
+Mecánica,Aletas anteriores,2,Ecoflex,Escala 1.30,,V3,Grado y medidas pendientes
+Neumática,Bomba original,1,,1.2 bar reportados,,V3,Modelo y corriente pendientes
+Neumática,Segunda bomba,1,,,,V3,Características pendientes
+Electrónica,Controlador,1,ESP32-S3,,,V2,Placa exacta pendiente

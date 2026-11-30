@@ -1,5 +1,7 @@
 # Trabajo futuro y referencias
 
+Consultar primero la [matriz de 31 criterios](#/evaluacion) y la [configuración reportada V3](#/integracion-rubrica). Falta adjuntar CAD 1.30, hardware de dos bombas y sus resultados.
+
 ## Programa de validación experimental
 
 | Prioridad | Tarea | Dónde se refleja |

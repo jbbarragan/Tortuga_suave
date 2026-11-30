@@ -1,0 +1,250 @@
+[
+  {
+    "id": 1,
+    "criterio": "Problema, objetivos y requisitos",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "concepto-rubrica",
+    "cierre": "Fijar valores numéricos de aceptación de carga y movimiento."
+  },
+  {
+    "id": 2,
+    "criterio": "Bocetos de la solución",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "concepto-rubrica",
+    "cierre": "Confirmar disposición con foto del robot final."
+  },
+  {
+    "id": 3,
+    "criterio": "Alternativas y selección",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "concepto-rubrica",
+    "cierre": "Medir masa, caudal y desempeño de alternativas."
+  },
+  {
+    "id": 4,
+    "criterio": "Arquitectura general",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "concepto-rubrica",
+    "cierre": "Confirmar conexiones neumáticas reales de las dos bombas."
+  },
+  {
+    "id": 5,
+    "criterio": "Arquitectura y dimensiones mecánicas",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Añadir cotas y CAD de la geometría 1.30."
+  },
+  {
+    "id": 6,
+    "criterio": "Lista de materiales mecánicos",
+    "puntos": 4,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Completar cantidades reales, material, lote y proveedor."
+  },
+  {
+    "id": 7,
+    "criterio": "Archivos editables y de fabricación",
+    "puntos": 4,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Adjuntar editables originales y archivos de fabricación V3."
+  },
+  {
+    "id": 8,
+    "criterio": "Planos de fabricación",
+    "puntos": 4,
+    "estado": "Pendiente",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Faltan planos acotados y tolerancias por pieza."
+  },
+  {
+    "id": 9,
+    "criterio": "Registro de fabricación por versión",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Completar máquina, parámetros, fechas y revisión de cada pieza."
+  },
+  {
+    "id": 10,
+    "criterio": "Secuencia de construcción y ensamblaje",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Vincular pasos con fotografías del montaje realizado."
+  },
+  {
+    "id": 11,
+    "criterio": "Evidencia de las versiones ensambladas",
+    "puntos": 4,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Faltan fotos de ensamblajes finales de todas las versiones."
+  },
+  {
+    "id": 12,
+    "criterio": "Pruebas mecánicas",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "mecanica-rubrica",
+    "cierre": "Medir carga, desplazamiento, fugas y repetibilidad."
+  },
+  {
+    "id": 13,
+    "criterio": "Diagrama de bloques electrónico",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "electronica-rubrica",
+    "cierre": "Confirmar alimentación, drivers y conexiones finales."
+  },
+  {
+    "id": 14,
+    "criterio": "Lista de materiales electrónicos",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "electronica-rubrica",
+    "cierre": "Completar números de parte, valores y adquisición."
+  },
+  {
+    "id": 15,
+    "criterio": "Esquemático completo y editable",
+    "puntos": 4,
+    "estado": "Pendiente",
+    "seccion": "electronica-rubrica",
+    "cierre": "Adjuntar esquemático completo editable."
+  },
+  {
+    "id": 16,
+    "criterio": "Diseño de tarjeta y archivos de fabricación",
+    "puntos": 4,
+    "estado": "Pendiente",
+    "seccion": "electronica-rubrica",
+    "cierre": "Adjuntar PCB editable, Gerber, taladros y vistas."
+  },
+  {
+    "id": 17,
+    "criterio": "Manufactura y montaje electrónico",
+    "puntos": 3,
+    "estado": "Pendiente",
+    "seccion": "electronica-rubrica",
+    "cierre": "Adjuntar evidencia de soldadura y tarjeta terminada."
+  },
+  {
+    "id": 18,
+    "criterio": "Pruebas electrónicas por bloques",
+    "puntos": 3,
+    "estado": "Pendiente",
+    "seccion": "electronica-rubrica",
+    "cierre": "Ejecutar pruebas por bloques y registrar resultados."
+  },
+  {
+    "id": 19,
+    "criterio": "Arquitectura del software",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "software-rubrica",
+    "cierre": "Actualizar arquitectura si cambia firmware final."
+  },
+  {
+    "id": 20,
+    "criterio": "Diagrama de flujo",
+    "puntos": 3,
+    "estado": "Documentado",
+    "seccion": "software-rubrica",
+    "cierre": "Verificar diagrama contra el firmware de V3."
+  },
+  {
+    "id": 21,
+    "criterio": "Interfaz y procedimiento de operación",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "software-rubrica",
+    "cierre": "Adjuntar capturas del monitor serie en el robot."
+  },
+  {
+    "id": 22,
+    "criterio": "Librerías y dependencias",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "software-rubrica",
+    "cierre": "Registrar versiones exactas del entorno de ejecución."
+  },
+  {
+    "id": 23,
+    "criterio": "Organización en funciones",
+    "puntos": 4,
+    "estado": "Documentado",
+    "seccion": "software-rubrica",
+    "cierre": "Mantener documentación sincronizada con firmware V3."
+  },
+  {
+    "id": 24,
+    "criterio": "Código fuente final descargable",
+    "puntos": 4,
+    "estado": "Parcial",
+    "seccion": "software-rubrica",
+    "cierre": "Adjuntar y compilar firmware de dos bombas demostrado."
+  },
+  {
+    "id": 25,
+    "criterio": "Integración física de subsistemas",
+    "puntos": 3,
+    "estado": "Pendiente",
+    "seccion": "integracion-rubrica",
+    "cierre": "Añadir fotos de cableado, alimentación y sujeciones."
+  },
+  {
+    "id": 26,
+    "criterio": "Integración entre electrónica y software",
+    "puntos": 3,
+    "estado": "Pendiente",
+    "seccion": "integracion-rubrica",
+    "cierre": "Demostrar correspondencia entradas/salidas en hardware."
+  },
+  {
+    "id": 27,
+    "criterio": "Pruebas de los modos de operación requeridos",
+    "puntos": 4,
+    "estado": "Parcial",
+    "seccion": "integracion-rubrica",
+    "cierre": "Ensayar reposo, ciclo, paro y fallas en versión final."
+  },
+  {
+    "id": 28,
+    "criterio": "Prueba funcional completa",
+    "puntos": 3,
+    "estado": "Pendiente",
+    "seccion": "integracion-rubrica",
+    "cierre": "Añadir video completo y resultados con carga definida."
+  },
+  {
+    "id": 29,
+    "criterio": "Comparación de las versiones fabricadas",
+    "puntos": 3,
+    "estado": "Parcial",
+    "seccion": "integracion-rubrica",
+    "cierre": "Completar mediciones comparables en todas las versiones."
+  },
+  {
+    "id": 30,
+    "criterio": "Conclusiones técnicas",
+    "puntos": 2,
+    "estado": "Documentado",
+    "seccion": "conclusiones-rubrica",
+    "cierre": "Actualizar conclusiones al disponer de resultados cuantitativos."
+  },
+  {
+    "id": 31,
+    "criterio": "Evidencias y archivos coherentes con la entrega",
+    "puntos": 2,
+    "estado": "Parcial",
+    "seccion": "conclusiones-rubrica",
+    "cierre": "Vincular todos los archivos, fotos y resultados a una revisión."
+  }
+]

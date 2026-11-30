@@ -1,5 +1,8 @@
 # Tortuga suave: aletas neumáticas de silicón
 
+> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
+
+
 <p class="lead">Reporte técnico del avance del proyecto: un robot inspirado en la tortuga marina cuyas aletas son actuadores neumáticos de silicón (Ecoflex), controlados por una secuencia de válvulas accionadas con servomotores.</p>
 
 <div class="stats">
@@ -16,11 +19,13 @@
 <p class="keywords"><strong>Palabras clave—</strong> Robótica suave, bioinspiración, actuadores neumáticos, Ecoflex, tortuga marina, ESP32-S3, series de Fourier, manufactura aditiva.</p>
 </div>
 
+[Abrir matriz de los 31 criterios](#/evaluacion) · [Cambio a dos bombas y escala 1.30](#/integracion-rubrica)
+
 ## I. Introducción y alcance
 
 La locomoción de organismos acuáticos constituye una referencia para el desarrollo de sistemas robóticos flexibles. En este trabajo se plantea una aleta neumática de silicona cuyo movimiento se produce mediante la presurización selectiva de conductos internos. La estrategia integra modelado cinemático, manufactura de moldes e insertos y control electrónico. El objetivo de este documento es presentar una trazabilidad técnica de las decisiones de diseño y distinguir los resultados simulados de los aún no verificados en el prototipo físico.
 
-El análisis se organiza en ocho apartados: fundamentos de robótica suave, referencia biomecánica, reconstrucción cinemática, iteraciones de fabricación, diseño del prototipo, arquitectura neumática, simulación de la secuencia y trabajo experimental pendiente, seguido de referencias bibliográficas. Los archivos de origen y los recursos de validación se conservan íntegramente en el paquete del proyecto.
+El material de referencia se organiza en ocho apartados: fundamentos de robótica suave, referencia biomecánica, reconstrucción cinemática, iteraciones de fabricación, diseño del prototipo, arquitectura neumática, simulación de la secuencia y trabajo experimental pendiente, seguido de referencias bibliográficas. A estos se añaden seis capítulos de evaluación y la matriz de 31 criterios. Los archivos de origen y los recursos de validación se conservan en el paquete del proyecto.
 
 ## II. Enfoque metodológico
 
@@ -28,12 +33,12 @@ El proceso seguido comprende: (i) identificación de una cinemática biológica 
 
 **Criterio de interpretación:** la existencia de un modelo CAD, una simulación o un programa de control no constituye por sí misma evidencia de capacidad de carga, eficiencia de propulsión, presión alcanzada en cada cámara ni desempeño estable en agua.
 
-## Estado actual
+## Material previo disponible
 
 | Área | Estado | Comentario |
 |---|---|---|
 | Cinemática de referencia (Fourier) | <span class="badge ok">Hecho</span> | Ciclo periódico reconstruido, 5 fases, ver sección 03 |
-| Molde e inserto (STL) | <span class="badge ok">Versión actual</span> | Inserto v9, molde v7; v7 del inserto se conserva para comparar |
+| Molde e inserto (STL) | <span class="badge ok">Geometría base</span> | Inserto v9, molde v7; v7 del inserto se conserva para comparar |
 | Primera aleta | <span class="badge wip">Fallida, documentada</span> | Adherencia entre dos vaciados y celdas tipo cubo que limitaban el movimiento |
 | Secuencia neumática | <span class="badge ok">Definida</span> | Firmware ESP32-S3 con 6 servos (aletas delanteras) y simulación web |
 | Servos de aletas traseras (4) | <span class="badge wip">En diseño</span> | Falta extender el firmware a los 10 canales |

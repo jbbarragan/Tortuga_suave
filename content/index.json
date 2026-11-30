@@ -43,5 +43,40 @@
     "slug": "pendientes",
     "file": "08-pendientes-referencias.md",
     "title": "Trabajo futuro y referencias"
+  },
+  {
+    "slug": "evaluacion",
+    "file": "15-matriz-rubrica.md",
+    "title": "Matriz de los 31 criterios"
+  },
+  {
+    "slug": "concepto-rubrica",
+    "file": "09-concepto-rubrica.md",
+    "title": "1. Concepto y definición"
+  },
+  {
+    "slug": "mecanica-rubrica",
+    "file": "10-mecanica-rubrica.md",
+    "title": "2. Mecánica y fabricación"
+  },
+  {
+    "slug": "electronica-rubrica",
+    "file": "11-electronica-rubrica.md",
+    "title": "3. Electrónica"
+  },
+  {
+    "slug": "software-rubrica",
+    "file": "12-software-rubrica.md",
+    "title": "4. Programación e interfaz"
+  },
+  {
+    "slug": "integracion-rubrica",
+    "file": "13-integracion-rubrica.md",
+    "title": "5. Integración y pruebas"
+  },
+  {
+    "slug": "conclusiones-rubrica",
+    "file": "14-conclusiones-rubrica.md",
+    "title": "6. Conclusiones y entrega"
   }
 ]

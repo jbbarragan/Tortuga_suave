@@ -4,6 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const main = $('#content'), toc = $('#toc'), sidebar = $('#sidebar'), menuBtn = $('#menu-btn');
   let pages = [], stlSets = {};
+  let routeVersion = 0;
   const cache = {};
 
   const slugify = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -16,6 +17,26 @@
   }
 
   function decorate(root) {
+    const controls = root.querySelector('#rubric-controls');
+    if (controls) {
+      controls.innerHTML = `<label>Filtrar criterios <select id="rubric-filter"><option value="Todos">Todos</option><option>Documentado</option><option>Parcial</option><option>Pendiente</option></select></label> <button type="button" id="rubric-print">Imprimir matriz</button><p id="rubric-count" role="status"></p>`;
+      const rows = [...root.querySelectorAll('tbody tr')];
+      const filter = controls.querySelector('select');
+      const apply = () => {
+        let visible = 0;
+        rows.forEach(row => {
+          const show = filter.value === 'Todos' || row.cells[3].textContent.trim() === filter.value;
+          row.hidden = !show; if (show) visible++;
+        });
+        controls.querySelector('#rubric-count').textContent = `${visible} de ${rows.length} criterios visibles. Puntos posibles, no calificación asignada.`;
+      };
+      filter.addEventListener('change', apply); apply();
+      controls.querySelector('button').addEventListener('click', () => {
+        const previous = filter.value;
+        filter.value = 'Todos'; apply(); window.print();
+        filter.value = previous; apply();
+      });
+    }
     // Tablas con scroll horizontal
     root.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.appendChild(t); });
     // Normalización editorial de elementos visuales y pies de figura.
@@ -56,6 +77,7 @@
   }
 
   async function route() {
+    const thisRoute = ++routeVersion;
     const hash = location.hash.replace(/^#\/?/, '');
     const [slug, anchor] = hash.split('#');
     let i = pages.findIndex(p => p.slug === (slug || 'inicio')); if (i < 0) i = 0;
@@ -63,6 +85,7 @@
     toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.slug === page.slug));
     try {
       const md = await getText('content/' + page.file);
+      if (thisRoute !== routeVersion) return;
       window.STLViewer && window.STLViewer.disposeAll();
       main.innerHTML = marked.parse(md, { gfm: true }) + pager(i);
       decorate(main);

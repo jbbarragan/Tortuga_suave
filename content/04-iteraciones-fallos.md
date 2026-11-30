@@ -1,5 +1,8 @@
 # Iteraciones, fallos y aprendizajes
 
+> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
+
+
 <p class="lead">Documentar lo que no funcionó es parte del resultado. La primera aleta falló por dos decisiones de fabricación, y de esas fallas salió el diseño actual.</p>
 
 ## Iteración 1: primera aleta

@@ -1,8 +1,11 @@
 # Prototipo actual
 
-<p class="lead">El diseño vigente reúne un molde, un inserto que forma tres vías de aire desfasadas y un acople para mover cada válvula con un servo. Los archivos STL de esta sección son los finales actuales.</p>
+> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
 
-## Visor de los STL actuales
+
+<p class="lead">El diseño vigente reúne un molde, un inserto que forma tres vías de aire desfasadas y un acople para mover cada válvula con un servo. Los archivos STL de esta sección corresponden a la geometría base anterior al aumento de escala.</p>
+
+## Visor de los STL de referencia
 
 Gira, acerca y activa varios modelos a la vez. La **versión v9** del inserto está visible por defecto; activa la **v7** con "Semitransparente" para comparar cómo cambió la separación de las vías.
 
@@ -72,7 +75,7 @@ Las tres vías **no están alineadas**: dos van a los lados y una se desplaza en
 - **P** (central, desplazada en la otra dirección y que termina 8 mm más lejos) levanta la aleta.
 - Inflar **D y P juntas** produce un movimiento diagonal que combina aducción con elevación, y es justo el estado 3 de la secuencia.
 
-Así se evita la flexión incontrolada del primer prototipo: cada vía "tiene un eje", y el movimiento solo ocurre en los ejes que se eligieron al diseñar el inserto.
+El desfase busca orientar la flexión; la independencia de movimientos y el acoplamiento entre vías deben verificarse experimentalmente.
 
 La orientación de D (izquierda) y T (derecha) sigue la simulación de la [sección 07](#/simulacion). El sentido físico final depende de cómo se conecte cada vía al servo.
 

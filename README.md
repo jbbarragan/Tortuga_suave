@@ -32,3 +32,18 @@ Las secciones utilizan prosa académica y anotaciones técnicas neutras. El viso
 
 ## Contenido del repositorio
 `STL/` molde e insertos · `cople_*` acople servo–válvula · `Aletas_ESP32S3/` firmware · `Matlab_simulaciones/` cinemática · `Fallos_aprendizajes/` evidencias · `simulacion_aletas.html` secuencia interactiva.
+
+## Actualización de la rúbrica (31 criterios)
+
+Abrir `#/evaluacion` en el reporte: matriz filtrable, seis capítulos y registros CSV descargables. La documentación incorpora la observación de pérdida de capacidad al abrir varios canales con la bomba de 1.2 bar, la segunda bomba y el escalado lineal 1.30 de las aletas para soportar el peso. Estos cambios fueron reportados por el equipo; las mediciones de carga no están adjuntas.
+
+Los modelos base y el firmware original se conservan identificados como anteriores. No se han inventado fotos, resultados, PCB ni archivos de fabricación V3. `content/rubrica.json` registra el estado documental, no una nota automática. Si cambia esta matriz, actualizar también la tabla en `content/15-matriz-rubrica.md`.
+
+### Actualizar y publicar
+
+1. Sustituir el contenido del repositorio por el contenido de esta carpeta, incluyendo `.github`; conservar la carpeta `.git` existente.
+2. Ejecutar `python scripts/verificar_reporte.py` y `python scripts/generar_manifiesto.py`.
+3. Revisar con `python serve.py 8000`.
+4. Incorporar los cambios a `main` mediante el flujo habitual; el workflow Pages incluido publica el sitio.
+
+Los CSV en `registros/` se editan externamente; el sitio no guarda cambios de pruebas. Completar resultados solo después de medirlos y enlazar su evidencia. La revisión del sitio no sustituye compilación Arduino ni validación en el robot.

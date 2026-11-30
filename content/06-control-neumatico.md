@@ -1,36 +1,32 @@
 # Control neumático: válvulas con servo
 
-<p class="lead">Una sola bomba alimenta todas las vías. Cada vía tiene su propia válvula de tres posiciones movida por un servo, y un microcontrolador ESP32-S3 ejecuta la secuencia de inflado y desinflado.</p>
+> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
+
+
+<p class="lead">En la versión anterior, una sola bomba alimentaba todas las vías. Cada vía tiene su propia válvula de tres posiciones movida por un servo, y un microcontrolador ESP32-S3 ejecuta la secuencia de inflado y desinflado.</p>
 
 ## Arquitectura
 
-```text
-                ┌──────────┐
-   Bomba ──────►│ colector │──► válvula 1 (servo) ──► vía de aleta
-  (on/off)      │  común   │──► válvula 2 (servo) ──► vía de aleta
-                └────┬─────┘    …  (10 válvulas en total)
-                     │
-              escape común 2/2 (normalmente abierto) ──► atmósfera
-```
+![Arquitectura de referencia](docs/arquitectura.svg)
 
 | Elemento | Función |
 |---|---|
 | **ESP32-S3** | Ejecuta la secuencia y genera los PWM de los servos |
 | **Bomba** | Se enciende solo en los estados de inflado (salidas `IN1`/`IN2`) |
-| **Válvulas de 3 posiciones + servo** | Cada una cierra, conecta a la bomba o conecta al escape |
+| **Válvulas de 3 posiciones + servo** | Cada una regula el paso; el colector y el escape determinan inflado o descarga |
 | **Escape común 2/2 normalmente abierto** | Libera el aire; se cierra mientras la bomba infla (vía MOSFET con diodo) |
 | **Paro (STOP)** | Contacto normalmente cerrado: si se pulsa o se rompe el cable, todo se detiene |
 | **Inicio (START)** | Botón con antirrebote de 30 ms |
 
 ## La válvula de tres posiciones
 
-Cada servo gira su válvula entre tres posiciones, de modo que **una misma válvula** decide qué le pasa a su vía:
+Cada servo gira su válvula entre tres posiciones, con apertura nominal de 0 %, 50 % y 100 %. No es un selector de tres puertos: el estado de la bomba y del escape determina el sentido del flujo. El porcentaje de apertura no equivale a porcentaje de caudal:
 
 | Posición | Pulso (provisional) | Efecto en la vía |
 |---|---|---|
 | **0°** | 1000 µs | Cerrada: la vía conserva el aire que tiene |
-| **45°** | 1250 µs | Conectada a la bomba: se **infla** |
-| **90°** | 1500 µs | Conectada al escape: se **desinfla** |
+| **45°** | 1250 µs | Apertura parcial; se infla si el colector está presurizado |
+| **90°** | 1500 µs | Apertura total; se desinfla si el colector está comunicado al escape |
 
 En reposo (paro) las válvulas quedan a 90° con la bomba apagada y el escape abierto: nada queda presurizado.
 
@@ -79,12 +75,12 @@ Elegimos mover válvulas de tres posiciones con servos en lugar de usar una elec
 |---|---|---|
 | Peso | Mayor, uno por vía | Menor |
 | Caudal y presión | Limitados por los modelos pequeños disponibles | Los del conducto de la válvula |
-| Posiciones | 2 (abre/cierra) | 3 (cerrada, bomba, escape) en un solo dispositivo |
+| Posiciones | 2 (abre/cierra) | 3 aperturas (0°, 45°, 90°); el escape es externo |
 | Requisito | Driver por bobina | Un canal PWM por servo |
 
 Falta registrar los números de esta comparación: masa de la válvula con su servo contra el solenoide equivalente, caudal y presión medidos. Con esos datos esta tabla pasa de argumento de diseño a resultado.
 
-El único solenoide que permanece es el **escape común** 2/2 normalmente abierto, que al estar abierto sin energía deja el sistema despresurizado ante cualquier falla.
+El único solenoide que permanece es el **escape común** 2/2 normalmente abierto, que abre el colector sin energía. Una vía cerrada puede conservar presión si el servo pierde alimentación; la descarga total debe verificarse y no está garantizada ante cualquier falla.
 
 ## Diez servos, diez válvulas
 
@@ -96,7 +92,7 @@ El único solenoide que permanece es el **escape común** 2/2 normalmente abiert
 | Trasera derecha | 2 | 2 |
 | **Total** | | **10** |
 
-El firmware actual (`Aletas_ESP32S3.ino`) controla **6 servos**: las dos aletas delanteras, con las tres vías T, P, D cada una, moviéndose en espejo (`pos[i%3]`). Los 4 servos de las aletas traseras todavía no están en el código: hay que ampliar el arreglo `SERVO[]`, la tabla de pulsos y la secuencia para los 10 canales.
+El firmware actual (`Aletas_ESP32S3.ino`) controla **6 servos**: las dos aletas delanteras, con las tres vías T, P, D cada una, recibiendo las mismas órdenes (`pos[i%3]`); el movimiento en espejo requiere montaje y calibración adecuados. Los 4 servos de las aletas traseras todavía no están en el código: hay que ampliar el arreglo `SERVO[]`, la tabla de pulsos y la secuencia para los 10 canales.
 
 ## Pines y seguridad del firmware
 
