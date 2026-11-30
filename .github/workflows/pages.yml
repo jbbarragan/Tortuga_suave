@@ -1,28 +1,68 @@
 name: Publicar reporte en GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: github-pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
+    name: Verificar y subir sitio
     runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar integridad del reporte
+        run: python3 scripts/verificar_reporte.py
+
+      - name: Preparar archivos publicables
+        run: |
+          python3 scripts/preparar_pages.py
+          test -s _site/index.html
+          test -s _site/content/index.json
+
+      - name: Subir artefacto github-pages
+        id: upload
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          path: _site
+          retention-days: 7
+
+      - name: Confirmar carga del artefacto
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          if [ -z "$ARTIFACT_ID" ]; then
+            echo "::error::No se recibio ID del artefacto. Revisar el paso de subida."
+            exit 1
+          fi
+          echo "Artefacto github-pages cargado con ID: $ARTIFACT_ID"
+
+  deploy:
+    name: Publicar sitio
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Verificar integridad del reporte
-        run: python3 scripts/verificar_reporte.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Desplegar artefacto de esta ejecucion
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages

@@ -1,5 +1,5 @@
 function out=movimiento_aletas(medio,animar,calcularCargas)
-% REVISION 3 SG90: reconstruccion CINEMATICA de Figura 3, no dinamica validada.
+% REVISION 2: reconstruccion CINEMATICA de Figura 3, no dinamica validada.
 % out=movimiento_aletas; out=movimiento_aletas('agua',false);
 % Coeficientes DIGITALIZADOS de imagen, no coeficientes originales del autor.
 % https://doi.org/10.1038/s41598-023-37904-5 (Fig.3)
@@ -7,7 +7,6 @@ function out=movimiento_aletas(medio,animar,calcularCargas)
 if nargin<1,medio='agua';end
 if nargin<2,animar=true;end
 if nargin<3,calcularCargas=false;end
-if calcularCargas,error('Las cargas de esta variante SG90 requieren calibracion e inercia del mecanismo; no se habilita el modelo anterior.');end
 if ~strcmp(medio,'agua')
  error('Esta revision compara la natacion de Fig.3; no genera marcha terrestre.');
 end
@@ -15,12 +14,10 @@ p.T=4.3; % periodo de la figura; 0.23 Hz es su frecuencia redondeada
 p.f=1/p.T;p.dt=p.T/430;p.cycles=2;
 p.edges=[0 .82 2.02 2.62 3.47 4.3];p.names={'RS1','US','RS2','DS','SS'};
 p.colors=[.40 .66 .29;.49 .38 .65;.64 .48 .25;.20 .43 .67;.71 .39 .58];
-p.arm=.040;p.rootOffset=.080;p.L=.120;p.shoulder=[.055;.075;-.012];
-p.span=[0 15 35 60 78 95 108 118 120]*1e-3;
-p.chord=[32 42 46 37 29 23 18 6 1]*1e-3;
-p.leading=[8 8 8 8 8 8 7 2 .5]*1e-3;
-% Geometria CAD V3; superficie media, no calculo de deformacion elastica.
-% Raiz 0:20 mm fija; torsion idealizada 20:75; inserto distal 75:120 rigido.
+p.arm=.040;p.L=.160;p.shoulder=[.055;.075;-.012];
+p.span=[0 .2 .5 .8 1]*p.L;
+p.chord=[48 65 54 32 0]*1e-3; % silueta esquematica, NO CAD manufactura
+p.sweep=.012; % barrido geometrico de la aleta; no inferido de datos 3D
 p.C=[3.17368760646 0.971958038321;
 -60.5755855958 -25.1757995319;
 -19.1782318085 -22.2099598313;
@@ -132,11 +129,11 @@ if animar
 end
 out=struct('t',t,'q_rad',Q,'q_figura_rad',literal,'tip_m',tip,'elbow_m',elbow,'tip_vel_m_s',vel,'tip_acc_m_s2',acc,'p',p);
 out.aviso='Reconstruccion desde imagen; no validacion fisica ni anatomica exacta.';
-
+if calcularCargas,out.dinamica=loadsEstimate(t,p);end
 folder=fullfile(fileparts(mfilename('fullpath')),'resultados_fig3');if ~isfolder(folder),mkdir(folder);end
 writetable(array2table([t,rad2deg(Q),tip],'VariableNames',{'t_s','roll_deg','yaw_deg','pitch_deg','tipX_m','tipY_m','tipZ_m'}),fullfile(folder,'cinematica_fig3.csv'));
 save(fullfile(folder,'cinematica_fig3.mat'),'out');
-fprintf('Revision 3 SG90: T=%.2f s, f=%.5f Hz. Cabeza +X. Datos digitalizados de Fig.3.\n',p.T,p.f);
+fprintf('Revision 2: T=%.2f s, f=%.5f Hz. Cabeza +X. Datos digitalizados de Fig.3.\n',p.T,p.f);
 end
 function q=referenceRaw(t,p)
  ph=mod(t,p.T);A=1;
@@ -160,14 +157,14 @@ end
 function [X,Y,Z]=surfaceFin(q,p)
  s=linspace(0,p.L,41)';eta=linspace(-.5,.5,15);
  [S,E]=ndgrid(s,eta);c=interp1(p.span,p.chord,s);
- x=E.*c+interp1(p.span,p.leading,s,'linear')-c/2;
- theta=q(3)*min(max((S-.020)/.055,0),1);
- local=[reshape(x.*cos(theta),1,[]);(p.rootOffset+S(:))';reshape(-x.*sin(theta),1,[])];
+ x=E.*c-p.sweep*(S/p.L).^1.4;
+ theta=q(3)*S/p.L;
+ local=[reshape(x.*cos(theta),1,[]);S(:)';reshape(-x.*sin(theta),1,[])];
  points=p.shoulder+rx(q(1))*([0;p.arm;0]+rz(-q(2))*local);
  X=reshape(points(1,:),size(S));Y=reshape(points(2,:),size(S));Z=reshape(points(3,:),size(S));
 end
 function [tip,elbow]=landmarks(q,p)
- local=[0;p.rootOffset+p.L;0];
+ local=[-p.sweep*cos(q(3));p.L;p.sweep*sin(q(3))];
  elbow=p.shoulder+rx(q(1))*[0;p.arm;0];
  tip=(elbow+rx(q(1))*rz(-q(2))*local)';elbow=elbow';
 end
@@ -184,9 +181,9 @@ function phaseBands(p,lims,cycles)
  end
 end
 function body(ax)
- [x,y,z]=ellipsoid(0,0,0,.10,.07,.068,24);z(z<0)=0;
+ [x,y,z]=ellipsoid(0,0,0,.15,.095,.055,24);z(z<0)=0;
  surf(ax,x,y,z,'FaceColor',[.20 .50 .22],'EdgeColor','none','FaceAlpha',.70);
- [x,y,z]=ellipsoid(.113,0,.005,.023,.02,.016,15);
+ [x,y,z]=ellipsoid(.163,0,.005,.03,.024,.018,15);
  surf(ax,x,y,z,'FaceColor',[.3 .6 .25],'EdgeColor','none');
  for side=[-1 1]
   fill3(ax,[-.1 -.18 -.16 -.09],side*[.045 .12 .13 .08],[-.015 -.02 -.02 -.015],[.25 .55 .30]);
@@ -195,7 +192,7 @@ function body(ax)
  text(ax,.145,0,.11,'+X cabeza','FontSize',8);
 end
 function configure(ax,j)
- axis(ax,'equal');grid(ax,'on');xlim(ax,[-.2 .24]);ylim(ax,[-.34 .34]);zlim(ax,[-.23 .24]);
+ axis(ax,'equal');grid(ax,'on');xlim(ax,[-.2 .24]);ylim(ax,[-.30 .30]);zlim(ax,[-.23 .24]);
  if j==1,view(ax,0,0);xlabel(ax,'X adelante');zlabel(ax,'Z arriba');
  elseif j==2,view(ax,0,90);xlabel(ax,'X adelante');ylabel(ax,'Y izquierda');
  elseif j==3,view(ax,90,0);ylabel(ax,'Y izquierda');zlabel(ax,'Z arriba');
@@ -204,3 +201,38 @@ end
 function R=rx(a),R=[1 0 0;0 cos(a) -sin(a);0 sin(a) cos(a)];end
 function R=rz(a),R=[cos(a) -sin(a) 0;sin(a) cos(a) 0;0 0 1];end
 
+function d=loadsEstimate(t,p)
+% OPCIONAL: estimacion de cargas, NO datos del articulo.
+% Misma cinematica corregida. Cuerpo fijo, agua quieta, parametros supuestos.
+rho=998;rhoSolid=1100;Cn=1.2;Ct=.04;Ca=1;K=.03;B=[.002;.002;.001];
+ns=20;nc=9;ds=p.L/ns;ss=((1:ns)-.5)'*ds;u=linspace(-1+1/nc,1-1/nc,nc);
+[S,E]=ndgrid(ss,u);C=repmat(interp1(p.span,p.chord,ss),1,nc);
+H=repmat(interp1(p.span,[12 12 10 8 0]*1e-3,ss),1,nc);
+xx=C.*E/2-p.sweep*(S/p.L).^1.4;area=C(:)'*ds/nc;
+vol=C.*H.*sqrt(1-E.^2)*ds/nc;vol=vol(:)';mass=rhoSolid*vol;
+n=numel(t);tau=zeros(n,3);force=tau;h=1e-4;epsq=1e-5;
+for k=1:n
+ q=reference(t(k),p);qm=reference(t(k)-h,p);qp=reference(t(k)+h,p);
+ [P,N]=loadPoints(q,p,S,xx);Pm=loadPoints(qm,p,S,xx);Pp=loadPoints(qp,p,S,xx);
+ V=(Pp-Pm)/(2*h);acc=(Pp-2*P+Pm)/h^2;
+ vn=sum(V.*N,1);vt=V-N.*vn;
+ F=-.5*rho*Cn*(area.*abs(vn).*vn).*N-.5*rho*Ct*(area.*sqrt(sum(vt.^2,1))).*vt;
+ ma=Ca*rho*pi*(C(:)'/2).^2*ds/nc;F=F-N.*(ma.*sum(acc.*N,1));
+ Fg=[zeros(2,numel(vol));-(rhoSolid-rho)*vol*9.81];req=acc.*mass-F-Fg;
+ for j=1:3
+  dq=zeros(3,1);dq(j)=epsq;
+  Jac=(loadPoints(q+dq,p,S,xx)-loadPoints(q-dq,p,S,xx))/(2*epsq);
+  tau(k,j)=sum(sum(Jac.*req));
+ end
+ tau(k,:)=tau(k,:)+(B.*(qp-qm)/(2*h)+[0;0;K*q(3)])';force(k,:)=sum(F,2)';
+end
+d=struct('tau_Nm',tau,'force_N',force,'K_assumed_Nm_rad',K,'warning','Sin calibrar; excluye masa de articulaciones, brazos y servos, vortices e interaccion con cuerpo');
+figure('Name','Cargas experimentales NO comparables con Fig.3b','Color','w');
+subplot(2,1,1);plot(t,tau);ylabel('par [N m]');legend('roll','yaw','pitch');grid on;title('Estimacion opcional con parametros supuestos');
+subplot(2,1,2);plot(t,force);ylabel('fuerza [N]');xlabel('tiempo [s]');legend('Fx','Fy','Fz');grid on;
+end
+function [P,N]=loadPoints(q,p,S,x)
+theta=q(3)*S/p.L;R=rx(q(1))*rz(-q(2));
+P=p.shoulder+rx(q(1))*[0;p.arm;0]+R*[reshape(x.*cos(theta),1,[]);S(:)';reshape(-x.*sin(theta),1,[])];
+N=R*[sin(theta(:))';zeros(1,numel(S));cos(theta(:))'];
+end

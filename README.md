@@ -47,3 +47,16 @@ Los modelos base y el firmware original se conservan identificados como anterior
 4. Incorporar los cambios a `main` mediante el flujo habitual; el workflow Pages incluido publica el sitio.
 
 Los CSV en `registros/` se editan externamente; el sitio no guarda cambios de pruebas. Completar resultados solo después de medirlos y enlazar su evidencia. La revisión del sitio no sustituye compilación Arduino ni validación en el robot.
+
+### Corrección de despliegue: no artifacts named github-pages
+
+El workflow ahora separa `build` y `deploy`, publica `_site` como `github-pages`, comprueba el ID de carga y exige `needs: build` antes de desplegar. El artefacto se conserva siete días.
+
+- Copiar también `.github/workflows/pages.yml` y `scripts/preparar_pages.py`; subir solamente los archivos visibles del sitio no actualiza el workflow.
+- El contenido de `Tortuga_suave-main` debe quedar en la raíz del repositorio, sin una carpeta adicional alrededor.
+- En Settings → Pages seleccionar GitHub Actions como origen.
+- Hacer un commit nuevo y ejecutar este workflow desde `main`. Reejecutar un run antiguo puede usar su workflow antiguo; si el artefacto expiró, ejecutar todo el workflow nuevamente, no solo el trabajo de despliegue.
+- Si existe otro workflow que también publica Pages, desactivarlo o corregirlo para evitar ejecuciones distintas. No borrar workflows ajenos al despliegue.
+- El aviso `punycode` no explica la ausencia del artefacto. Si vuelve a fallar, revisar el paso «Subir artefacto github-pages» de la misma ejecución.
+
+Validación local: estructura YAML, enlaces del reporte y generación de `_site`. El despliegue remoto requiere ejecutar GitHub Actions en el repositorio; no está verificado desde este paquete.
