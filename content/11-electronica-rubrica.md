@@ -1,5 +1,7 @@
 # 3. Electrónica
 
+<figure style="max-width:620px"><img src="assets/img/electronica_placa_2pisos.jpg" alt="Placa perforada de dos pisos con ESP32, cuatro módulos HX711, una placa pequeña, capacitores y borneras azules"><figcaption>Vista previa de la electrónica: placa de dos pisos sobre separadores metálicos. Piso superior con ESP32, cuatro módulos HX711, una placa pequeña con headers, capacitores y borneras; piso inferior con borneras y resistencias.</figcaption></figure>
+
 ## 13. Diagrama de bloques electrónico
 
 ![Bloques de alimentación y control](docs/electronica.svg)
