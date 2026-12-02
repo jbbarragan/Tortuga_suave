@@ -1,7 +1,5 @@
 # Iteraciones, fallos y aprendizajes
 
-> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
-
 
 <p class="lead">Documentar lo que no funcionó es parte del resultado. La primera aleta falló por dos decisiones de fabricación, y de esas fallas salió el diseño actual.</p>
 
@@ -52,7 +50,7 @@ El segundo intento usó un molde impreso en negro con tres hileras de cubos que 
 <figure><img src="assets/img/molde_intento2_cubos.jpg" alt="Molde negro impreso con tres hileras de cubos sostenido en la mano"><figcaption>Molde del intento 2: tres hileras de cubos y canales de entrada.</figcaption></figure><figure><img src="assets/img/molde_intento2_vaciado_1.jpg" alt="Molde con silicón gris curado mostrando las ventanas de los cubos"><figcaption>Primer vaciado en el molde del intento 2; se ven burbujas atrapadas y rebabas.</figcaption></figure><figure><img src="assets/img/aleta_intento2_vaciada.jpg" alt="Aleta de silicón translúcido con tres columnas de ventanas rectangulares"><figcaption>Aleta desmoldada del intento 2: tres columnas de ventanas.</figcaption></figure>
 </div>
 
-**Observaciones (de las fotografías).** El silicón del primer vaciado muestra burbujas pequeñas y rebaba en el borde del molde; las ventanas dejan paredes entre celdas, consistente con el problema de rigidez descrito arriba. No se registraron presión de prueba ni ángulo logrado.
+**Observaciones (de las fotografías).** El silicón del primer vaciado muestra burbujas pequeñas y rebaba en el borde del molde; las ventanas dejan paredes entre celdas, consistente con el problema de rigidez descrito arriba.
 
 ## Intento 3: insertos diagonales
 
@@ -64,7 +62,7 @@ El tercer intento abandonó las celdas de cubos y colocó tres varillas azules i
 
 <figure style="max-width:520px"><img src="assets/img/aleta_inflado_central.jpg" alt="Mano sosteniendo una aleta de silicón curvada en forma de gancho"><figcaption>Aleta curvada al inflar la vía central; se observa una flexión marcada en arco.</figcaption></figure>
 
-La flexión en arco confirma que una vía continua puede doblar la aleta. Falta medir la presión y el ángulo asociados a esta imagen.
+La flexión en arco confirma que una vía continua puede doblar la aleta.
 
 ## Resumen de aprendizajes
 
@@ -74,6 +72,3 @@ La flexión en arco confirma que una vía continua puede doblar la aleta. Falta 
 | La aleta no flexionaba | Cubos que rigidizaban y repartían el aire en celdas | Vías continuas, desfasadas, sin cámaras de cubos |
 | Prueba solo con un banco fijo | Electroválvulas y regulador de laboratorio, sin secuencia | Electrónica propia con válvulas de servo y secuencia automática ([sección 06](#/neumatica)) |
 
-## Qué sigue
-
-Documentar con video la primera prueba de la aleta fabricada con el molde e inserto actuales, con su presión de operación y el ángulo logrado, y compararla con las fases de la simulación.

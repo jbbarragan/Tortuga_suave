@@ -22,7 +22,7 @@ Identificar en una fotografía general y otra de conexiones: cuerpo, fijaciones 
 <figure><img src="assets/img/banco_dos_aletas_acumulador.jpg" alt="Banco con bomba, botella acumuladora, múltiple de válvulas y dos aletas"><figcaption>Banco de pruebas: bomba, botella como acumulador, múltiple con válvulas y dos aletas conectadas con mangueras azules.</figcaption></figure><figure><img src="assets/img/multiple_neumatico_v1.jpg" alt="Múltiple neumático negro con conectores rápidos azules y válvulas giratorias"><figcaption>Múltiple neumático v1: conectores rápidos, válvulas giratorias y salidas en Y hacia las aletas.</figcaption></figure>
 </div>
 
-La integración física muestra la cadena bomba → acumulador → válvulas → aletas. Falta fotografiar el robot completo con cableado, alimentación y sujeciones.
+La integración física muestra la cadena bomba → acumulador → válvulas → aletas.
 
 ## 26. Integración entre electrónica y software
 

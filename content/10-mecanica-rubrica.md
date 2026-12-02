@@ -66,11 +66,7 @@ Las vistas del reporte y las envolventes anteriores ayudan a identificar las pie
 
 [Fotografías y video V1](#/iteraciones), [fotografía de inserto y modelos V2](#/prototipo). No hay fotografías de todos los ensamblajes terminados ni del robot V3. Se deben añadir vistas general, lateral y conexiones, con rótulos de aletas, bombas, válvulas, alimentación y controlador; una imagen de simulación no cubre este criterio.
 
-**Fotografías disponibles de las versiones:**
-
-<div class="grid3">
-<figure><img src="assets/img/molde_intento2_cubos.jpg" alt="Molde del intento 2"><figcaption>V1/Intento 2: molde con cubos.</figcaption></figure><figure><img src="assets/img/molde_intento3_insertos_diagonales.jpg" alt="Molde del intento 3 con insertos azules"><figcaption>Intento 3: insertos diagonales.</figcaption></figure><figure><img src="assets/img/aleta_inflado_central.jpg" alt="Aleta curvada al inflar"><figcaption>Aleta inflada por la vía central.</figcaption></figure>
-</div>
+Las fotografías de las versiones están en [Iteraciones](#/iteraciones).
 
 ## 12. Pruebas mecánicas
 

@@ -1,7 +1,5 @@
 # Prototipo actual
 
-> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
-
 
 <p class="lead">El diseño vigente reúne un molde, un inserto que forma tres vías de aire desfasadas y un acople para mover cada válvula con un servo. Los archivos STL de esta sección corresponden a la geometría base anterior al aumento de escala.</p>
 

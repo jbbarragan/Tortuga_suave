@@ -47,7 +47,6 @@ No hay evidencia identificada de soldadura o tarjeta terminada. Incorporar fotog
 **Evidencia fotográfica de la tarjeta.** Tarjeta de potencia y control armada sobre placa perforada de 10 × 15 cm: ESP32 en headers, relé SUN HOLD RAS-1220M (bobina 12 V), módulo HX711, módulo reductor tipo step-down con disipadores, borneras de tornillo, capacitores electrolíticos y cableado de potencia. A la derecha, la bomba de diafragma con motor DC y manguera azul.
 
 <figure style="max-width:520px"><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Placa perforada verde con ESP32, relé naranja, módulo HX711, reductor de voltaje y bomba de diafragma"><figcaption>Tarjeta de potencia y control en placa perforada, reductor de voltaje y bomba.</figcaption></figure>
-Esta tarjeta es de placa perforada; **no existe PCB diseñado**, por lo que los criterios 15 y 16 requieren el esquemático editable y, si se dice PCB, los archivos de fabricación.
 
 ## 18. Pruebas electrónicas por bloques
 

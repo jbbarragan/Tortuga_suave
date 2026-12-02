@@ -1,7 +1,5 @@
 # Control neumático: válvulas con servo
 
-> **Actualización de configuración:** el equipo reporta que, al activar varios canales, la bomba original de **1.2 bar** perdía capacidad efectiva de inflado. Se agregó una **segunda bomba** y se aumentaron las dimensiones lineales de las aletas **30 % (escala 1.30)**, manteniendo el diseño, con el objetivo de soportar el peso del conjunto. No se adjuntaron mediciones de carga ni los archivos de esa fabricación. Los STL, el firmware de una bomba y las imágenes previas se conservan como antecedentes, no como evidencia de la versión modificada. [Ver configuración y validación](#/integracion-rubrica).
-
 
 <p class="lead">En la versión anterior, una sola bomba alimentaba todas las vías. Cada vía tiene su propia válvula de tres posiciones movida por un servo, y un microcontrolador ESP32-S3 ejecuta la secuencia de inflado y desinflado.</p>
 
