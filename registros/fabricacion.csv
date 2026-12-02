@@ -1,4 +1,3 @@
 ﻿version,pieza,archivo,sha256,material,maquina,parametros,ajuste,evidencia,estado
 V1,Aleta dos vaciados,,,,,,Unión débil reportada,Fallos_aprendizajes/error_vias_2vaciados.jpg,Parcial
 V2,Inserto,STL/Inserto_junta_triangular_v9.stl,,,,,Separación de vías,,Parcial
-V3,Aleta escala 1.30,,,,,,Aumento lineal 30 % reportado,,Pendiente de evidencia

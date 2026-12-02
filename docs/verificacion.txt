@@ -1,0 +1,21 @@
+VERIFICACIÓN DE LA ENTREGA — 2026-12-02
+
+- 16 secciones, 31 criterios y 100 puntos posibles: estructura y enlaces comprobados.
+- Recursos HTML/CSS, fuentes locales y SVG: comprobados.
+- Código mostrado en el reporte: coincide con el .ino descargable.
+- JavaScript: comprobación de sintaxis con Node.
+- Simulación: prueba de lógica con entorno DOM simulado; fase común, dos vías
+  activas, tercera inactiva, pausa, siguiente fase, reinicio y repetición.
+- Firmware: compilación C++ de escritorio con sustitutos de la API Arduino;
+  arranque sin inflado, un PWM, pulsos, temporización, prioridad de paro,
+  desbordamiento de millis y errores de PWM comprobados.
+- Diagramas SVG: renderizados e inspeccionados.
+- Generación de _site: ejecutada correctamente.
+
+LÍMITES
+No es una compilación para ESP32 ni una prueba con servos conectados.
+No se pudo ejecutar la revisión visual en navegador: el entorno no tenía
+Chromium operativo y la descarga del navegador fue bloqueada por la red.
+GitHub Actions no se ejecutó en el repositorio remoto durante esta entrega.
+Pulsos, GPIO, tiempos, alimentación y cierre/apertura de válvulas requieren
+comprobación en la placa y los mecanismos reales.

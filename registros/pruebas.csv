@@ -1,12 +1,1 @@
 ﻿id,version,fecha,responsable,modo,carga_g,presion_bar,tiempo_s,desplazamiento_mm,corriente_A,instrumento,criterio_aceptacion,resultado,evidencia,firmware_sha256
-P01,V3,,,Fuga individual,,,,,,,,NO MEDIDO,,
-P02,V3,,,T individual,,,,,,,,NO MEDIDO,,
-P03,V3,,,P individual,,,,,,,,NO MEDIDO,,
-P04,V3,,,D individual,,,,,,,,NO MEDIDO,,
-P05,V3,,,D+P simultáneos,,,,,,,,NO MEDIDO,,
-P06,V3,,,Una vs dos bombas,,,,,,,,NO MEDIDO,,
-P07,V3,,,Carga del conjunto,,,,,,,,NO MEDIDO,,
-P08,V3,,,Ciclo completo,,,,,,,,NO MEDIDO,,
-P09,V3,,,STOP físico,,,,,,,,NO MEDIDO,,
-P10,V3,,,Paro serie,,,,,,,,NO MEDIDO,,
-P11,V3,,,Alimentación bajo carga,,,,,,,,NO MEDIDO,,

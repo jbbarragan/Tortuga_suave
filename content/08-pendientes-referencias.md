@@ -1,19 +1,8 @@
-# Trabajo futuro y referencias
+# Trabajo pendiente y referencias
 
-Consultar primero la [matriz de 31 criterios](#/evaluacion) y la [configuración reportada V3](#/integracion-rubrica). Falta adjuntar CAD 1.30, hardware de dos bombas y sus resultados.
+Antes de ensayar en agua, comprobar el cierre de alimentación y la apertura de alivio en los cuatro mecanismos. Registrar tensión al extremo del cable, corriente simultánea, presión de suministro y respuesta de las aletas. Adjuntar el CAD del cople doble y una fotografía de las conexiones actuales.
 
-## Programa de validación experimental
-
-| Prioridad | Tarea | Dónde se refleja |
-|---|---|---|
-| Alta | Probar y grabar la aleta hecha con el molde e inserto actuales; registrar presión y desplazamiento | Sección 04 |
-| Alta | Ampliar el firmware a 10 servos (aletas traseras) | Sección 06 |
-| Alta | Calibrar el pulso de cada una de las diez válvulas (0°/45°/90°) | Sección 06 |
-| Media | Medir peso, caudal y presión de válvula con servo contra solenoide | Sección 06 |
-| Media | Confirmar con calibrador el acople y fabricar los diez | Sección 05 |
-| Media | Ejecutar `movimiento_aletas.m` en MATLAB y comparar con la implementación en Python | Sección 03 |
-| Media | Registrar grado de Ecoflex, tiempos de curado y desgasificado | Sección 01 |
-| Baja | Relacionar medidas de la punta de la aleta con los ángulos roll, yaw y pitch | Sección 02 |
+Las referencias siguientes se conservan del reporte recibido como bibliografía de la bioinspiración y la fabricación, no como validación del prototipo.
 
 ## Referencias
 
@@ -32,7 +21,3 @@ Consultar primero la [matriz de 31 criterios](#/evaluacion) y la [configuración
 - [Firmware ESP32-S3](Aletas_ESP32S3/Aletas_ESP32S3.ino)
 - [Script MATLAB](Matlab_simulaciones/movimiento_aletas.m)
 - [Video original de la primera prueba, con audio](Fallos_aprendizajes/prueba_aleta_1.mp4)
-
-## Criterios sugeridos de reporte experimental
-
-Para cada probeta o aleta se recomienda identificar versión de molde e inserto, formulación y lote del elastómero, condiciones de curado, presión de suministro, tiempo de accionamiento, número de ciclos y método de medición. Los resultados deberían presentarse con unidades del SI, repeticiones y variabilidad observada. El contraste entre simulación cinemática y prototipo físico debe distinguir explícitamente los datos medidos de las predicciones y estimaciones.

@@ -1,39 +1,25 @@
-# 1. Concepto y definición
+# Concepto y requisitos
 
-## 1. Problema, objetivos y requisitos
+## 1. Objetivo
 
-Se requiere una tortuga robótica con aletas flexibles que transforme órdenes eléctricas en deformaciones neumáticas repetibles. El problema de integración es obtener movimiento útil con el peso del cuerpo, las válvulas y la alimentación, manteniendo vías estancas y una fabricación reproducible.
+Desarrollar una tortuga con cuatro aletas de Ecoflex accionadas neumáticamente. Las cuatro deben ejecutar la misma secuencia: inflar juntas la vía central y una lateral de cada aleta, y después descargar ambas.
 
-**Objetivo general:** desarrollar e integrar aletas de Ecoflex con vías internas y control secuencial. **Objetivos específicos:** fabricar aletas sin la unión débil de dos vaciados; generar la secuencia T → descarga T → D+P → descarga P → descarga D; documentar carga, deformación y consumo; permitir inicio y paro controlados.
+El montaje utiliza un servo por aleta, dos válvulas acopladas por servo y un PWM común. La tercera vía de cada aleta queda sin uso. La electrónica permanece fuera del cuerpo, conectado por una manguera y un cable multiconductor.
 
-| Requisito | Criterio de verificación | Situación |
-|---|---|---|
-| Tres vías por aleta delantera | Accionar T, P y D individualmente y combinados | Diseño y código disponibles; medición pendiente |
-| Soportar el peso del conjunto | Registrar masa total y desplazamiento bajo esa carga | Aletas +30 % reportadas; capacidad sin cuantificar |
-| Inflado multicanal | Comparar presión y tiempo con 1 y 2 bombas | Segunda bomba incorporada según el equipo |
-| Inicio y paro | START/STOP y s/x producen las acciones esperadas | Implementado en firmware anterior; ensayo físico pendiente |
-| Reproducibilidad | CAD, planos, parámetros, firmware y evidencia con versión común | Entrega parcial: ver matriz |
+## 2. Disposición
 
-Restricciones: moldes e insertos rígidos impresos en PLA/PETG; geometría de tres vías; seis servos implementados frente a diez previstos para cuatro aletas; presupuesto de masa y energía aún por medir. Los 1.2 bar identifican la bomba original según el equipo, no una presión medida en cámara ni una presión admisible del Ecoflex.
+![Disposición funcional](docs/disposicion.svg)
 
-## 2. Bocetos de la solución
+El esquema representa la decisión de montaje del equipo; no asigna medidas ni simula flotabilidad. Los archivos de moldes se consultan en [Geometría](#/prototipo).
 
-![Boceto de disposición](docs/disposicion.svg)
+## 3. Decisiones de diseño
 
-Boceto conceptual, no a escala: cuerpo central, dos aletas anteriores de tres vías y dos posteriores previstas de dos vías. Las bombas se muestran en el cuerpo solo como propuesta de disposición; no se dispone de una fotografía que confirme su ubicación real. La sección triangular de vías y el acople se ilustran en [geometría](#/prototipo).
+Se conserva la geometría de tres vías y se simplifica el accionamiento usando dos juntas. El cople permite controlar alimentación y alivio con un solo servo. La señal común evita tener que programar cuatro secuencias; exige alinear los mecanismos para que respondan igual.
 
-## 3. Alternativas y selección
+Llevar el control y la alimentación fuera del cuerpo cambia la integración: hay que resolver el paso del cable y la manguera, su sujeción y su efecto sobre el movimiento. No se asigna una reducción de masa ni una autonomía que no se hayan medido.
 
-| Decisión | Alternativas consideradas | Selección y fundamento | Límite de la evidencia |
-|---|---|---|---|
-| Fabricación | Dos vaciados / colada con inserto | Colada continua para eliminar la interfaz débil observada | Falla inicial fotografiada |
-| Vías | Celdas cúbicas / vías longitudinales desfasadas | Vías para orientar deformación y reducir restricciones locales | Ensayo comparativo cuantitativo pendiente |
-| Accionamiento | Solenoide por vía / válvula con servo | Servo para regular apertura; peso y consumo motivaron la decisión | No hay comparación medida de masa o caudal |
-| Suministro | Una bomba / dos bombas | Dos bombas tras pérdida de capacidad al abrir varios canales | Cambio reportado, sin curva presión–caudal |
-| Tamaño | Escala base / escala 1.30 | +30 % lineal para buscar soporte del peso conservando diseño | No demuestra por sí solo mayor carga útil |
+## 4. Arquitectura
 
-## 4. Arquitectura general
+[Diagrama neumático](#/neumatica) · [Diagrama eléctrico](#/electronica-rubrica) · [Código](#/software-rubrica).
 
-![Relación entre subsistemas](docs/arquitectura.svg)
-
-El software genera órdenes, la electrónica acciona válvulas y bombas, la neumática presuriza las vías y la mecánica transforma presión en deformación. No existe realimentación de presión o posición implementada en el firmware adjunto. La cinemática MATLAB es una referencia independiente, no una medición del robot.
+El control es de lazo abierto. No se ha definido una realimentación que mida presión o posición durante el ciclo.

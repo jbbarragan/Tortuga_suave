@@ -1,18 +1,11 @@
-# Simulación de la secuencia
+# Un ciclo, cuatro aletas
 
+<p class="lead">Las cuatro aletas entran en empuje y alivio al mismo tiempo.</p>
 
-<p class="lead">Modelo 3D animado del robot completo (versión con una bomba, un sensor y un servo por aleta). Las aletas se mueven de forma continua en marcha diagonal; no requiere iniciar nada.</p>
+<iframe class="sim-frame" src="simulacion_aletas.html" title="Simulación sincronizada de las cuatro aletas" loading="lazy"></iframe>
 
-Gira el modelo con el ratón o el dedo. **Quitar capa / Poner capa** desarma el robot por niveles, el deslizador *Vista explotada* separa las piezas y al tocar una pieza aparece su descripción.
+[Abrir en pantalla completa](simulacion_aletas.html).
 
-<iframe class="sim-frame" src="simulacion_aletas.html" title="Simulación de la secuencia neumática de dos aletas" loading="lazy"></iframe>
+El color resalta la vía central y la lateral activa de cada aleta. La tercera vía permanece gris y sin uso. Se muestra un servo por aleta, una manguera común y un cable desde la electrónica externa. La simulación y el firmware parten de 2 s de empuje y 1.5 s de alivio.
 
-[Abrir el modelo 3D en pantalla completa](simulacion_aletas.html)
-
-## Cómo leerlo
-
-- Las cámaras **D** y **P** de cada aleta se resaltan en naranja cuando se inflan; la cámara **T** queda libre.
-- La etiqueta superior izquierda indica la fase de la marcha (qué aletas inflan o desinflan).
-- La lista *Piezas* permite ocultar o mostrar cada componente (toper, tapa, batería, placas, reguladores, aletas).
-
-Es un modelo conceptual: no incluye presión ni el comportamiento del material. Las dimensiones del toper y de los componentes son supuestas.
+La deformación representada es ilustrativa, no un cálculo de presión, fuerza o velocidad de nado. Los controles de la página no envían órdenes al robot.

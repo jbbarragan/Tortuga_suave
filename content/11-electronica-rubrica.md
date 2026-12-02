@@ -1,63 +1,41 @@
-# 3. Electrónica
+# Electrónica fuera del cuerpo
 
-<figure style="max-width:620px"><img src="assets/img/electronica_placa_2pisos.jpg" alt="Placa perforada de dos pisos con ESP32, cuatro módulos HX711, una placa pequeña, capacitores y borneras azules"><figcaption>Vista previa de la electrónica: placa de dos pisos sobre separadores metálicos. Piso superior con ESP32, cuatro módulos HX711, una placa pequeña con headers, capacitores y borneras; piso inferior con borneras y resistencias.</figcaption></figure>
+## 13. Diagrama de alimentación y control
 
-## 13. Diagrama de bloques electrónico
+![Conexión de cuatro servos con un PWM](docs/electronica.svg)
 
-![Bloques de alimentación y control](docs/electronica.svg)
+La ESP32 y la electrónica de alimentación se ubican fuera de la tortuga. En el cuerpo permanecen los cuatro servos y sus mecanismos. Un solo cable reúne tres conductores funcionales: señal PWM, positivo de alimentación de servos y GND común. Una manguera independiente lleva aire al distribuidor.
 
-El diagrama diferencia lógica, potencia y carga; es una arquitectura funcional, no un circuito listo para fabricar. La segunda bomba es un cambio reportado. Su modelo, tensión, corriente, driver, protección, conexión neumática y señal de mando no están documentados. El firmware adjunto solo tiene una salida de bomba: no se asignan pines nuevos sin definir el hardware real.
+**Una señal PWM no alimenta los servos.** Sus cables positivos se conectan a una fuente regulada adecuada a su modelo y los retornos a GND. La fuente y la ESP32 comparten la referencia de tierra. No alimentar los cuatro motores desde el pin de 3.3 V de la placa.
 
-## 14. Lista de materiales electrónicos
+| Conexión propuesta | Destino |
+|---|---|
+| GPIO4 de ESP32 | Señal común a S1, S2, S3 y S4 |
+| Fuente de servos, positivo | V+ de los cuatro servos, en paralelo |
+| Fuente de servos, GND | GND de los cuatro servos y GND de ESP32 |
+| Manguera de entrada | Distribuidor neumático de cuatro ramas |
 
-| Elemento | Cantidad | Especificación conocida | Por confirmar |
-|---|---|---|---|
-| ESP32-S3 | 1 | Controlador objetivo del firmware | Modelo exacto de placa y pinout |
-| Servomotores | 6 implementados / 10 previstos | PWM 50 Hz, pulsos calibrables | Modelo, tensión, par y corriente |
-| Bomba original | 1 | 1.2 bar reportados por el equipo | Modelo, tensión, corriente y curva |
-| Segunda bomba | 1 añadida | Cambio de suministro reportado | Todas las características y conexión |
-| Etapa de potencia de bomba | Por definir en montaje final | Señales IN1/IN2 en código anterior | Parte, corriente y disipación |
-| Escape normalmente abierto | 1 en arquitectura anterior | Actuación VENT por driver | Modelo, tensión y montaje V3 |
-| MOSFET y diodo de escape | 1 conjunto en diseño anterior | Bobina separada del GPIO | Referencias y dimensionamiento |
-| START / STOP | 1 de cada uno | START NO, STOP NC a GND | Referencias físicas |
-| Alimentación / regulación / protección | Según consumo final | Ramas lógica, servos y bombas | Tensiones, corriente total, fusibles y conectores |
+GPIO4 es un pin propuesto y configurable, no una lectura de un pinout adjunto. Comprobar su disponibilidad en la placa mini concreta. Verificar también que el servo reconozca la señal de 3.3 V; si no, usar un adaptador de nivel en el módulo externo. El tendido y la capacidad de accionamiento de la señal se deben comprobar con los cuatro servos conectados.
 
-No se propone una lista de compra con números de parte supuestos. Completar proveedor y referencia en [materiales](registros/materiales.csv).
+## 14. Componentes
 
-## 15. Esquemático completo y editable
-
-**Pendiente de incorporar:** no hay un archivo KiCad/EasyEDA u otro esquemático editable en el paquete recibido. El esquema final debe reflejar las dos bombas, sus drivers, alimentación y protección, conectores numerados, tierra común de señales cuando proceda y las seis/diez salidas realmente implementadas. Un diagrama de bloques no demuestra cumplimiento de este punto.
-
-### Mapa del firmware anterior
-
-| Función | GPIO | Conexión lógica |
+| Componente | Cantidad | Por definir / comprobar |
 |---|---|---|
-| T1, P1, D1, T2, P2, D2 | 1, 2, 4, 5, 6, 7 | Señal PWM a servos; potencia desde su alimentación |
-| IN1 / IN2 | 8 / 9 | Entradas del driver de una bomba |
-| VENT | 10 | Driver de escape; HIGH solicita cierre |
-| STOP | 11 | Contacto NC a GND, INPUT_PULLUP; HIGH detiene |
-| START | 12 | Contacto NO a GND, INPUT_PULLUP |
+| ESP32 | 1, externa | Modelo exacto de placa y GPIO expuesto |
+| Servos | 4, uno por aleta | Modelo, tensión, corriente y recorrido |
+| Fuente regulada para servos | 1 rama externa | Capacidad para la corriente simultánea de los cuatro |
+| Cable al cuerpo | 1, multiconductor | Sección, longitud, caída de tensión y conectores |
+| Válvulas | 8 | Dos por servo, alimentación y alivio |
 
-## 16. Diseño de tarjeta y archivos de fabricación
+## 15–16. Alcance del esquema
 
-**No adjuntos:** PCB editable, disposición de componentes, Gerber, taladros y vistas de cobre. Si el montaje real es en protoboard o placa perforada, debe documentarse así, sin llamarlo PCB fabricada. Vincular cada entrega al esquemático y revisión del sistema mediante el manifiesto de archivos.
+El SVG es editable y representa la lógica de conexiones. No sustituye un esquemático de fabricación con componentes, protecciones, conectores y valores dimensionados. No se adjuntó un diseño de PCB ni se asignan modelos de drivers o sensores no confirmados.
 
-## 17. Manufactura y montaje electrónico
+## 17. Fotografías de desarrollo
 
-No hay evidencia identificada de soldadura o tarjeta terminada. Incorporar fotografías de ambas caras, conectores, alimentación y drivers; registrar revisión, procedimiento, inspección de soldaduras, continuidad, correcciones y responsable en [fabricación](registros/fabricacion.csv).
+<figure><img src="assets/img/electronica_placa_2pisos.jpg" alt="Placa electrónica del desarrollo"><figcaption>Placa de una etapa previa del proyecto. La fotografía no documenta la ubicación final de la electrónica externa.</figcaption></figure>
+<figure><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Montaje de electrónica y suministro en banco"><figcaption>Montaje de banco conservado como registro del desarrollo.</figcaption></figure>
 
-**Evidencia fotográfica de la tarjeta.** Tarjeta de potencia y control armada sobre placa perforada de 10 × 15 cm: ESP32 en headers, relé SUN HOLD RAS-1220M (bobina 12 V), módulo HX711, módulo reductor tipo step-down con disipadores, borneras de tornillo, capacitores electrolíticos y cableado de potencia. A la derecha, la bomba de diafragma con motor DC y manguera azul.
+## 18. Pruebas por realizar
 
-<figure style="max-width:520px"><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Placa perforada verde con ESP32, relé naranja, módulo HX711, reductor de voltaje y bomba de diafragma"><figcaption>Tarjeta de potencia y control en placa perforada, reductor de voltaje y bomba.</figcaption></figure>
-
-## 18. Pruebas electrónicas por bloques
-
-| Bloque | Procedimiento propuesto | Resultado esperado | Estado |
-|---|---|---|---|
-| Alimentación | Medir cada rama en reposo y al accionar cargas | Dentro de especificación de los componentes seleccionados | Sin medición |
-| PWM / servos | Verificar periodo y pulsos; calibrar válvula sin presión | 50 Hz y posiciones físicas correctas | Implementación en código; prueba pendiente |
-| Bomba 1 y bomba 2 | Ensayar por separado y juntas; medir corriente y tensión | Sin reinicio ni caída fuera de especificación | Pendiente |
-| Escape | Comprobar apertura/cierre y descarga del colector | Correspondencia entre VENT y paso real | Pendiente |
-| STOP | Abrir contacto y desconectar su cable | Bomba comandada OFF; inspeccionar presión residual | Pendiente |
-
-Registrar instrumento, unidades, valor esperado, valor medido, conformidad y archivo de evidencia en [pruebas](registros/pruebas.csv). La aceptación debe fijarse antes del ensayo según los componentes reales.
+Medir tensión en el extremo del cable durante movimiento simultáneo, comprobar pulsos de 50 Hz, verificar calentamiento y registrar la respuesta de cada servo. Dimensionar fuente y cable con la corriente del modelo real; no se dispone de ese dato en el material recibido.

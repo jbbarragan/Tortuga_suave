@@ -1,70 +1,84 @@
-# 4. Programación e interfaz
+# Un canal de mando
 
-## 19. Arquitectura del software
+## 19–20. Programa y estados
 
-| Componente | Entrada → procesamiento → salida | Archivo |
-|---|---|---|
-| Firmware | START/STOP/serie → máquina de estados → PWM, bomba y escape | [Arduino](Aletas_ESP32S3/Aletas_ESP32S3.ino) |
-| Reporte | Índice JSON y Markdown → router y renderizado → secciones y evidencias | [app.js](assets/js/app.js) |
-| Visor | Mallas STL → cámara y renderizado → inspección geométrica | [stl-viewer.js](assets/js/stl-viewer.js) |
-| Simulación web | Controles del usuario → secuencia temporal → animación | [Simulador](simulacion_aletas.html) |
-| Cinemática | Datos de referencia → aproximación periódica → curvas y video | [MATLAB](Matlab_simulaciones/movimiento_aletas.m) |
+El programa maneja un único canal PWM. Esa salida se distribuye a los cuatro servos físicos: no se crea un arreglo de cuatro salidas ni una secuencia individual por aleta.
 
-El sitio es estático: muestra y descarga archivos, pero no controla el robot ni guarda ediciones de evidencias en un servidor. Los registros CSV se editan y se incorporan al repositorio. La simulación tampoco envía órdenes al ESP32.
+![Estados del programa](docs/flujo.svg)
 
-## 20. Diagrama de flujo
+Al encender, ordena alivio y espera. El comando `s` inicia empuje → alivio → empuje. El comando `x` detiene el ciclo y mantiene la orden de alivio. Si llegan juntos, el paro tiene prioridad. Un fallo reportado por la API PWM bloquea el ciclo hasta reiniciar; se debe cortar el suministro de aire y revisar el mecanismo.
 
-![Flujo del firmware](docs/flujo.svg)
+## 21. Carga y operación
 
-En IDLE espera inicio; en ISOLATE apaga bomba y cierra vías; en POSITION configura escape y válvulas; en ACTIVE aplica la acción temporizada. STOP o `x` detienen. Un fallo PWM lleva a FAULT, desde donde no se reinicia mediante `s`. Las dos barreras de 250 ms por estado suman 2.5 s al ciclo nominal de 7 s: total 9.5 s.
+1. Abrir `Aletas_ESP32S3/Aletas_ESP32S3.ino` en Arduino IDE y seleccionar la placa ESP32 concreta.
+2. Usar Arduino-ESP32 3.x. Confirmar `SERVO_PIN` contra el pinout de la placa.
+3. Ajustar `EMPUJE_US` y `ALIVIO_US` sin presión. Los valores 1000 y 1250 µs son puntos de partida para las posiciones nominales de 0° y 45°.
+4. Abrir el monitor serie a 115200 baudios. Enviar `s` para iniciar y `x` para parar.
+5. Ajustar `EMPUJE_MS` y `ALIVIO_MS` con las cuatro aletas conectadas. El suministro de aire se opera externamente.
 
-## 21. Interfaz y procedimiento de operación
+Los cuatro acoples deben alinearse mecánicamente. Este programa no puede aplicar cuatro calibraciones diferentes a una sola señal. El paro serie tampoco es un paro físico de emergencia ni detecta una desconexión de USB.
 
-**Reporte:** ejecutar `python serve.py 8000` en la raíz y abrir `http://localhost:8000`. El índice navega por secciones, el visor permite inspeccionar STL y la matriz permite filtrar los criterios. No hay usuario ni contraseña local.
+## 22–24. Dependencias y fuente
 
-**Controlador anterior (una bomba, seis servos):**
+Se usa LEDC de Arduino-ESP32 3.x, sin biblioteca adicional de servos. [Documentación de Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html). No se afirma una prueba sobre hardware en esta entrega.
 
-1. Verificar que hardware, pines y calibración corresponden al archivo descargado. El código no representa aún el montaje de dos bombas.
-2. Abrir `Aletas_ESP32S3/Aletas_ESP32S3.ino` en Arduino IDE, seleccionar placa ESP32-S3 y puerto real.
-3. Compilar y cargar; abrir monitor serie a **115200 baud**. Registrar versión del core y configuración de placa usadas.
-4. Con STOP cerrado, iniciar con START o `s`; detener con STOP o `x`. No arranca automáticamente.
-5. Tras FAULT, corregir la causa y reiniciar el controlador. Comprobar físicamente la descarga antes de intervenir en las vías.
+[Descargar programa completo](Aletas_ESP32S3/Aletas_ESP32S3.ino)
 
-Los pulsos de 1000/1250/1500 µs son provisionales; se calibran por servo. Tiempos: `seq[].ms`; asentamiento: `SETTLE_MS`; GPIO: `SERVO`, `IN1`, `IN2`, `VENT`, `STOP`, `START`. No existe control remoto Wi-Fi implementado.
+```cpp
+#include <Arduino.h>
+// Arduino-ESP32 3.x. Un PWM compartido por los CUATRO servos físicos.
+// GPIO4 es una propuesta: comprobar el pinout de la placa mini utilizada.
+constexpr uint8_t SERVO_PIN = 4;
+constexpr uint32_t PWM_HZ = 50;
+constexpr uint8_t PWM_BITS = 12;
+// Pulsos de partida, NO una calibración medida. Alinear los cuatro acoples.
+constexpr uint16_t EMPUJE_US = 1000;  // posición nominal 0 grados
+constexpr uint16_t ALIVIO_US = 1250;  // posición nominal 45 grados
+constexpr uint32_t EMPUJE_MS = 2000; // ajuste inicial, no dato experimental
+constexpr uint32_t ALIVIO_MS = 1500;
+// 90 grados NO participa: su función neumática no está definida.
+// La bomba se opera externamente; este programa no controla su potencia.
+enum State { REPOSO, EMPUJE, ALIVIO, FALLO };
+State state = REPOSO;
+uint32_t since = 0;
+bool attached = false;
+bool writePulse(uint16_t us) {
+  const uint32_t duty = (uint32_t(us) * ((1UL << PWM_BITS)-1) + 10000) / 20000;
+  return attached && ledcWrite(SERVO_PIN, duty);
+}
+void fault() {
+  state = FALLO;
+  if (attached) { ledcDetach(SERVO_PIN); attached = false; }
+  pinMode(SERVO_PIN, OUTPUT); digitalWrite(SERVO_PIN, LOW);
+  Serial.println("FALLO PWM: cortar suministro de aire y revisar. Reiniciar para recuperar.");
+}
+void enter(State next) {
+  if (state == FALLO) return;
+  if (!writePulse(next == EMPUJE ? EMPUJE_US : ALIVIO_US)) { fault(); return; }
+  state = next; since = millis();
+  Serial.println(next == EMPUJE ? "EMPUJE: central + lateral, cuatro aletas" :
+                 next == ALIVIO ? "ALIVIO: cuatro aletas" : "REPOSO: orden de alivio");
+}
+void setup() {
+  Serial.begin(115200);
+  attached = ledcAttach(SERVO_PIN, PWM_HZ, PWM_BITS);
+  if (!attached) { fault(); return; }
+  enter(REPOSO); // nunca inicia el inflado automáticamente
+  Serial.println("s: iniciar ciclo; x: detener en alivio. Bomba externa.");
+}
+void loop() {
+  bool start = false, stop = false;
+  while (Serial.available()) {
+    const char c = Serial.read();
+    start |= c == 's' || c == 'S';
+    stop  |= c == 'x' || c == 'X';
+  }
+  if (state == FALLO) return;
+  if (stop) { enter(REPOSO); return; } // paro domina un lote de comandos
+  if (start && state == REPOSO) enter(EMPUJE);
+  const uint32_t elapsed = uint32_t(millis() - since);
+  if (state == EMPUJE && elapsed >= EMPUJE_MS) enter(ALIVIO);
+  else if (state == ALIVIO && elapsed >= ALIVIO_MS) enter(EMPUJE);
+}
 
-**Capturas:** no se adjuntaron capturas del monitor serie en operación real; agregarlas con fecha y revisión. El simulador es una interfaz demostrativa, no evidencia de ejecución física.
-
-## 22. Librerías y dependencias
-
-| Recurso | Función | Versión identificada / estado |
-|---|---|---|
-| Arduino-ESP32 / Arduino.h | GPIO, serie, LEDC | 3.x indicado en fuente; versión exacta de compilación no registrada |
-| marked | Markdown en navegador | 12.0.2, incluido localmente |
-| Three.js + STLLoader + OrbitControls | Visor geométrico | Copias locales; ver inventario de dependencias |
-| Python | Servidor local | Python 3; biblioteca estándar |
-| NumPy, SciPy, Pillow | Digitalización y ajuste de referencia | Versiones de ejecución original no registradas |
-| Matplotlib y FFmpeg | Gráficas y video | Versiones originales no registradas |
-| MATLAB | Cinemática | Versión original no registrada |
-
-El reporte usa recursos incluidos y no necesita instalar paquetes JavaScript. Para reproducir los scripts científicos se deben registrar las versiones del entorno utilizado; no se presenta un bloqueo de dependencias inventado como si fuera el original. Ver [inventario](docs/dependencias.txt).
-
-## 23. Organización en funciones
-
-| Función | Responsabilidad |
-|---|---|
-| `valve(i,p)` | Convierte el pulso calibrado en duty LEDC de 14 bits |
-| `all(p)` | Ordena una posición a las seis válvulas y acumula fallos |
-| `pumpOff()` | Coloca IN1/IN2 en LOW |
-| `halt(fault)` | Apaga bomba, abre escape y solicita apertura de vías; entra en IDLE/FAULT |
-| `enter(s)` | Selecciona etapa e inicia aislamiento |
-| `beginCycle()` | Permite arranque solo desde IDLE, con PWM válido y STOP cerrado |
-| `setup()` | Configura GPIO, serie y seis canales PWM; comienza detenido |
-| `loop()` | Atiende paro e inicio y avanza por tiempo sin delay bloqueante |
-| `route()` (web) | Carga la sección solicitada y libera el visor anterior |
-| `decorate()` (web) | Prepara tablas, enlaces, visores y matriz de requisitos |
-
-## 24. Código fuente final descargable
-
-El [firmware disponible](Aletas_ESP32S3/Aletas_ESP32S3.ino) es completo para la arquitectura anterior; no constituye código final demostrado para dos bombas o diez servos. El ZIP actualizado conserva todos los fuentes. La compilación Arduino y la ejecución física deben registrarse en el hardware real; no se afirma haberlas verificado en esta revisión documental.
-
-Para cerrar el criterio: adjuntar el firmware utilizado en la demostración V3, definir mando de ambas bombas y asignación neumática, registrar core/placa, compilar y vincular su hash al video. No conectar una segunda carga a un driver sin verificar su capacidad.
+```
