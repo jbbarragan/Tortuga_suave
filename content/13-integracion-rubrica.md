@@ -1,6 +1,10 @@
 # Integración y pruebas
 
-## 25. Montaje actual
+## 25. Prototipo final
+
+<figure class="final-prototype"><img src="assets/img/prototipo_final.webp" alt="Prototipo final ensamblado de la tortuga suave, con caparazón verde y cuatro aletas blancas"><figcaption>Prototipo final proporcionado por el equipo: caparazón, cuerpo y cuatro aletas ensambladas.</figcaption></figure>
+
+La fotografía documenta el conjunto final. Las pruebas de movimiento y las mediciones se registran por separado.
 
 El cuerpo recibe una manguera y un cable. La manguera se reparte entre los cuatro conjuntos de válvulas; el cable lleva PWM, alimentación de servos y tierra. La ESP32 y la electrónica de alimentación están fuera. Cada servo mueve las dos válvulas de su aleta.
 

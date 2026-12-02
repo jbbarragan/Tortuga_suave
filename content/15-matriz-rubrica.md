@@ -7,7 +7,7 @@ Se conservan los 31 criterios y sus ponderaciones del reporte recibido. Los 100 
 | # | Criterio | Puntos | Estado | Por completar |
 |---|---|---|---|---|
 | 1 | [Problema, objetivos y requisitos](#/concepto-rubrica) | 3 | Documentado | Fijar valores numéricos de aceptación de carga y movimiento. |
-| 2 | [Bocetos de la solución](#/concepto-rubrica) | 3 | Documentado | Confirmar disposición con foto del robot final. |
+| 2 | [Bocetos de la solución](#/concepto-rubrica) | 3 | Documentado | Vista general final incorporada; documentar detalles de conexión. |
 | 3 | [Alternativas y selección](#/concepto-rubrica) | 3 | Documentado | Medir masa, caudal y desempeño de alternativas. |
 | 4 | [Arquitectura general](#/concepto-rubrica) | 3 | Documentado | Fotografiar una manguera, un cable y la distribución a cuatro aletas. |
 | 5 | [Arquitectura y dimensiones mecánicas](#/mecanica-rubrica) | 3 | Parcial | Añadir cotas de la geometría realmente fabricada. |
@@ -16,7 +16,7 @@ Se conservan los 31 criterios y sus ponderaciones del reporte recibido. Los 100 
 | 8 | [Planos de fabricación](#/mecanica-rubrica) | 4 | Pendiente | Faltan planos acotados y tolerancias por pieza. |
 | 9 | [Registro de fabricación por versión](#/mecanica-rubrica) | 3 | Parcial | Completar máquina, parámetros, fechas y revisión de cada pieza. |
 | 10 | [Secuencia de construcción y ensamblaje](#/mecanica-rubrica) | 3 | Documentado | Vincular los pasos con fotografías del montaje realizado. |
-| 11 | [Evidencia de las versiones ensambladas](#/mecanica-rubrica) | 4 | Parcial | Hay fotos de moldes, aleta y banco; faltan ensamblajes finales de todas las versiones, rotulados. |
+| 11 | [Evidencia de las versiones ensambladas](#/mecanica-rubrica) | 4 | Parcial | Hay fotografías del prototipo final, moldes, aleta y banco; completar vistas de detalle y rotulación. |
 | 12 | [Pruebas mecánicas](#/mecanica-rubrica) | 3 | Parcial | Medir carga, desplazamiento, fugas y repetibilidad. |
 | 13 | [Diagrama de bloques electrónico](#/electronica-rubrica) | 3 | Documentado | Confirmar alimentación, drivers y conexiones finales. |
 | 14 | [Lista de materiales electrónicos](#/electronica-rubrica) | 3 | Parcial | Completar números de parte, valores y adquisición. |
@@ -30,7 +30,7 @@ Se conservan los 31 criterios y sus ponderaciones del reporte recibido. Los 100 
 | 22 | [Librerías y dependencias](#/software-rubrica) | 3 | Parcial | Registrar versiones exactas del entorno de ejecución. |
 | 23 | [Organización en funciones](#/software-rubrica) | 4 | Documentado | Mantener código y documentación del canal común sincronizados. |
 | 24 | [Código fuente final descargable](#/software-rubrica) | 4 | Parcial | Compilar para la placa concreta y registrar la prueba con cuatro servos. |
-| 25 | [Integración física de subsistemas](#/integracion-rubrica) | 3 | Parcial | Hay fotos de integración neumática; faltan cableado, alimentación y sujeciones en el robot. |
+| 25 | [Integración física de subsistemas](#/integracion-rubrica) | 3 | Parcial | Vista general final incorporada; documentar cableado, alimentación y sujeciones en detalle. |
 | 26 | [Integración entre electrónica y software](#/integracion-rubrica) | 3 | Pendiente | Demostrar correspondencia entradas/salidas en hardware. |
 | 27 | [Pruebas de los modos de operación requeridos](#/integracion-rubrica) | 4 | Parcial | Ensayar reposo, ciclo, paro y fallas en versión final. |
 | 28 | [Prueba funcional completa](#/integracion-rubrica) | 3 | Pendiente | Añadir video completo y resultados con carga definida. |

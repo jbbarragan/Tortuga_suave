@@ -4,7 +4,7 @@
 
 <p class="lead">Cuatro aletas de silicona. Un mismo movimiento.</p>
 
-<div class="cover-photo"><img src="assets/img/banco_dos_aletas_acumulador.jpg" alt="Banco de pruebas neumáticas del proyecto"><span>Banco de pruebas · registro del desarrollo</span></div>
+<figure class="final-prototype"><img src="assets/img/prototipo_final.webp" alt="Prototipo final de la tortuga suave, con caparazón verde y cuatro aletas blancas"><figcaption>Prototipo final de la tortuga suave. Vista del conjunto ensamblado con su caparazón y las cuatro aletas.</figcaption></figure>
 
 ## El proyecto
 

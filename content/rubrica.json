@@ -13,7 +13,7 @@
     "puntos": 3,
     "estado": "Documentado",
     "seccion": "concepto-rubrica",
-    "cierre": "Confirmar disposición con foto del robot final."
+    "cierre": "Vista general final incorporada; documentar detalles de conexión."
   },
   {
     "id": 3,
@@ -85,7 +85,7 @@
     "puntos": 4,
     "estado": "Parcial",
     "seccion": "mecanica-rubrica",
-    "cierre": "Hay fotos de moldes, aleta y banco; faltan ensamblajes finales de todas las versiones, rotulados."
+    "cierre": "Hay fotografías del prototipo final, moldes, aleta y banco; completar vistas de detalle y rotulación."
   },
   {
     "id": 12,
@@ -197,7 +197,7 @@
     "puntos": 3,
     "estado": "Parcial",
     "seccion": "integracion-rubrica",
-    "cierre": "Hay fotos de integración neumática; faltan cableado, alimentación y sujeciones en el robot."
+    "cierre": "Vista general final incorporada; documentar cableado, alimentación y sujeciones en detalle."
   },
   {
     "id": 26,

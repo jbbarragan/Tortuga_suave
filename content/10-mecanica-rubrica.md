@@ -30,4 +30,4 @@ Las [iteraciones](#/iteraciones) reúnen fotos de los moldes, insertos y aletas.
 
 ## 11–12. Evidencia y pruebas
 
-Las fotos disponibles documentan el desarrollo de piezas y el banco, no una prueba completa de la configuración nueva. Registrar fugas, deformación de las cuatro aletas, respuesta simultánea, retorno y sujeción del cable y la manguera. Anotar mediciones en el [registro de pruebas](registros/pruebas.csv), sin sustituirlas por valores de la animación.
+Las fotos disponibles documentan el desarrollo de piezas, el banco y el [prototipo final ensamblado](#/integracion-rubrica). La fotografía del conjunto no sustituye una prueba de movimiento. Registrar fugas, deformación de las cuatro aletas, respuesta simultánea, retorno y sujeción del cable y la manguera. Anotar mediciones en el [registro de pruebas](registros/pruebas.csv), sin sustituirlas por valores de la animación.
