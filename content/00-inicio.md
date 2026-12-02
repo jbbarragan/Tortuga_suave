@@ -19,6 +19,16 @@
 <p class="keywords"><strong>Palabras clave—</strong> Robótica suave, bioinspiración, actuadores neumáticos, Ecoflex, tortuga marina, ESP32-S3, series de Fourier, manufactura aditiva.</p>
 </div>
 
+## Equipo
+
+| # | Integrante |
+|---|---|
+| 1 | Joshua Abdiel Barragán Guardado |
+| 2 | José Martín Santoyo Espinoza |
+| 3 | Alfredo José Mérida López |
+
+Proyecto de Integración Mecatrónica: aletas neumáticas de silicón inspiradas en la tortuga marina.
+
 [Abrir matriz de los 31 criterios](#/evaluacion) · [Cambio a dos bombas y escala 1.30](#/integracion-rubrica)
 
 ## I. Introducción y alcance

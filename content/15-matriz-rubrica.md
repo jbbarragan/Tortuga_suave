@@ -17,14 +17,14 @@ La configuración más reciente reportada incorpora **dos bombas y aletas a esca
 | 7 | Archivos editables y de fabricación | 4 | Parcial | [Ver apartado](#/mecanica-rubrica) | Adjuntar editables originales y archivos de fabricación V3. |
 | 8 | Planos de fabricación | 4 | Pendiente | [Ver apartado](#/mecanica-rubrica) | Faltan planos acotados y tolerancias por pieza. |
 | 9 | Registro de fabricación por versión | 3 | Parcial | [Ver apartado](#/mecanica-rubrica) | Completar máquina, parámetros, fechas y revisión de cada pieza. |
-| 10 | Secuencia de construcción y ensamblaje | 3 | Documentado | [Ver apartado](#/mecanica-rubrica) | Vincular pasos con fotografías del montaje realizado. |
-| 11 | Evidencia de las versiones ensambladas | 4 | Parcial | [Ver apartado](#/mecanica-rubrica) | Faltan fotos de ensamblajes finales de todas las versiones. |
+| 10 | Secuencia de construcción y ensamblaje | 3 | Documentado | [Ver apartado](#/mecanica-rubrica) | Vincular los pasos con fotografías del montaje realizado. |
+| 11 | Evidencia de las versiones ensambladas | 4 | Parcial | [Ver apartado](#/mecanica-rubrica) | Hay fotos de moldes, aleta y banco; faltan ensamblajes finales de todas las versiones, rotulados. |
 | 12 | Pruebas mecánicas | 3 | Parcial | [Ver apartado](#/mecanica-rubrica) | Medir carga, desplazamiento, fugas y repetibilidad. |
 | 13 | Diagrama de bloques electrónico | 3 | Documentado | [Ver apartado](#/electronica-rubrica) | Confirmar alimentación, drivers y conexiones finales. |
 | 14 | Lista de materiales electrónicos | 3 | Parcial | [Ver apartado](#/electronica-rubrica) | Completar números de parte, valores y adquisición. |
 | 15 | Esquemático completo y editable | 4 | Pendiente | [Ver apartado](#/electronica-rubrica) | Adjuntar esquemático completo editable. |
 | 16 | Diseño de tarjeta y archivos de fabricación | 4 | Pendiente | [Ver apartado](#/electronica-rubrica) | Adjuntar PCB editable, Gerber, taladros y vistas. |
-| 17 | Manufactura y montaje electrónico | 3 | Pendiente | [Ver apartado](#/electronica-rubrica) | Adjuntar evidencia de soldadura y tarjeta terminada. |
+| 17 | Manufactura y montaje electrónico | 3 | Parcial | [Ver apartado](#/electronica-rubrica) | Hay foto de la tarjeta en placa perforada; falta evidencia de soldadura, correcciones y tarjeta final. |
 | 18 | Pruebas electrónicas por bloques | 3 | Pendiente | [Ver apartado](#/electronica-rubrica) | Ejecutar pruebas por bloques y registrar resultados. |
 | 19 | Arquitectura del software | 3 | Documentado | [Ver apartado](#/software-rubrica) | Actualizar arquitectura si cambia firmware final. |
 | 20 | Diagrama de flujo | 3 | Documentado | [Ver apartado](#/software-rubrica) | Verificar diagrama contra el firmware de V3. |
@@ -32,7 +32,7 @@ La configuración más reciente reportada incorpora **dos bombas y aletas a esca
 | 22 | Librerías y dependencias | 3 | Parcial | [Ver apartado](#/software-rubrica) | Registrar versiones exactas del entorno de ejecución. |
 | 23 | Organización en funciones | 4 | Documentado | [Ver apartado](#/software-rubrica) | Mantener documentación sincronizada con firmware V3. |
 | 24 | Código fuente final descargable | 4 | Parcial | [Ver apartado](#/software-rubrica) | Adjuntar y compilar firmware de dos bombas demostrado. |
-| 25 | Integración física de subsistemas | 3 | Pendiente | [Ver apartado](#/integracion-rubrica) | Añadir fotos de cableado, alimentación y sujeciones. |
+| 25 | Integración física de subsistemas | 3 | Parcial | [Ver apartado](#/integracion-rubrica) | Hay fotos de integración neumática; faltan cableado, alimentación y sujeciones en el robot. |
 | 26 | Integración entre electrónica y software | 3 | Pendiente | [Ver apartado](#/integracion-rubrica) | Demostrar correspondencia entradas/salidas en hardware. |
 | 27 | Pruebas de los modos de operación requeridos | 4 | Parcial | [Ver apartado](#/integracion-rubrica) | Ensayar reposo, ciclo, paro y fallas en versión final. |
 | 28 | Prueba funcional completa | 3 | Pendiente | [Ver apartado](#/integracion-rubrica) | Añadir video completo y resultados con carga definida. |

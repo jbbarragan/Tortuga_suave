@@ -44,6 +44,28 @@ El primer molde tenía hileras de **cubos** para formar cámaras en la aleta. Lo
 
 **Qué se decidió.** Eliminar las cámaras de cubos y usar **vías continuas, largas y con posiciones desfasadas** entre sí, de modo que cada vía flexione la aleta en una dirección concreta ([sección 05](#/prototipo)).
 
+## Intento 2: molde con hileras de cubos y vaciado en una pieza
+
+El segundo intento usó un molde impreso en negro con tres hileras de cubos que forman ventanas (cámaras) en la aleta, tres orificios de fijación y canales en la base. Se coló silicón en el molde y se desmoldó la aleta con las ventanas marcadas.
+
+<div class="grid3">
+<figure><img src="assets/img/molde_intento2_cubos.jpg" alt="Molde negro impreso con tres hileras de cubos sostenido en la mano"><figcaption>Molde del intento 2: tres hileras de cubos y canales de entrada.</figcaption></figure><figure><img src="assets/img/molde_intento2_vaciado_1.jpg" alt="Molde con silicón gris curado mostrando las ventanas de los cubos"><figcaption>Primer vaciado en el molde del intento 2; se ven burbujas atrapadas y rebabas.</figcaption></figure><figure><img src="assets/img/aleta_intento2_vaciada.jpg" alt="Aleta de silicón translúcido con tres columnas de ventanas rectangulares"><figcaption>Aleta desmoldada del intento 2: tres columnas de ventanas.</figcaption></figure>
+</div>
+
+**Observaciones (de las fotografías).** El silicón del primer vaciado muestra burbujas pequeñas y rebaba en el borde del molde; las ventanas dejan paredes entre celdas, consistente con el problema de rigidez descrito arriba. No se registraron presión de prueba ni ángulo logrado.
+
+## Intento 3: insertos diagonales
+
+El tercer intento abandonó las celdas de cubos y colocó tres varillas azules impresas, en disposición diagonal, dentro del molde para formar vías continuas. La aleta anterior (en blanco, sobre la mesa) sirve de referencia de contorno.
+
+<figure style="max-width:360px"><img src="assets/img/molde_intento3_insertos_diagonales.jpg" alt="Molde negro con tres insertos azules en diagonal y una aleta blanca al fondo"><figcaption>Intento 3: tres insertos azules en diagonal dentro del molde; extremos negros salen por la base.</figcaption></figure>
+
+## Aleta inflada: flexión con la vía central
+
+<figure style="max-width:520px"><img src="assets/img/aleta_inflado_central.jpg" alt="Mano sosteniendo una aleta de silicón curvada en forma de gancho"><figcaption>Aleta curvada al inflar la vía central; se observa una flexión marcada en arco.</figcaption></figure>
+
+La flexión en arco confirma que una vía continua puede doblar la aleta. Falta medir la presión y el ángulo asociados a esta imagen.
+
 ## Resumen de aprendizajes
 
 | Qué falló | Causa | Decisión de diseño |

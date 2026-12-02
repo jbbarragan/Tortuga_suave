@@ -16,6 +16,14 @@ Esta descripción procede del reporte del equipo. La capacidad de carga lograda,
 
 Identificar en una fotografía general y otra de conexiones: cuerpo, fijaciones de aletas, T/P/D, bomba 1 y 2, drivers, fuente, reguladores, escape y ESP32-S3. Registrar masa por subconjunto, recorrido de mangueras, sujeciones, distribución de alimentación y separación entre zonas húmedas y eléctricas. Las ubicaciones del boceto son conceptuales; el montaje real no fue adjuntado.
 
+**Evidencia fotográfica de la integración neumática.**
+
+<div class="grid2">
+<figure><img src="assets/img/banco_dos_aletas_acumulador.jpg" alt="Banco con bomba, botella acumuladora, múltiple de válvulas y dos aletas"><figcaption>Banco de pruebas: bomba, botella como acumulador, múltiple con válvulas y dos aletas conectadas con mangueras azules.</figcaption></figure><figure><img src="assets/img/multiple_neumatico_v1.jpg" alt="Múltiple neumático negro con conectores rápidos azules y válvulas giratorias"><figcaption>Múltiple neumático v1: conectores rápidos, válvulas giratorias y salidas en Y hacia las aletas.</figcaption></figure>
+</div>
+
+La integración física muestra la cadena bomba → acumulador → válvulas → aletas. Falta fotografiar el robot completo con cableado, alimentación y sujeciones.
+
 ## 26. Integración entre electrónica y software
 
 Verificar primero sin presión la correspondencia GPIO–servo–válvula, después la apertura real y finalmente la respuesta de cada vía. Registrar posición solicitada, posición observada, corriente y presión. Los mismos comandos en ambos lados no prueban movimiento en espejo. La prueba debe usar el mismo firmware y cableado que la demostración.

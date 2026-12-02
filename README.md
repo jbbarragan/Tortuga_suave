@@ -1,5 +1,7 @@
 # Aletas neumáticas bioinspiradas — informe técnico
 
+**Equipo:** Joshua Abdiel Barragán Guardado · José Martín Santoyo Espinoza · Alfredo José Mérida López
+
 Aletas neumáticas de silicón (Ecoflex) inspiradas en la tortuga marina, con válvulas de tres posiciones accionadas por servo y control con ESP32-S3.
 
 **Informe técnico con estilo editorial IEEE:** `index.html` (se publica en GitHub Pages y se abre en un Codespace).

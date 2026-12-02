@@ -77,7 +77,7 @@
     "puntos": 3,
     "estado": "Documentado",
     "seccion": "mecanica-rubrica",
-    "cierre": "Vincular pasos con fotografías del montaje realizado."
+    "cierre": "Vincular los pasos con fotografías del montaje realizado."
   },
   {
     "id": 11,
@@ -85,7 +85,7 @@
     "puntos": 4,
     "estado": "Parcial",
     "seccion": "mecanica-rubrica",
-    "cierre": "Faltan fotos de ensamblajes finales de todas las versiones."
+    "cierre": "Hay fotos de moldes, aleta y banco; faltan ensamblajes finales de todas las versiones, rotulados."
   },
   {
     "id": 12,
@@ -131,9 +131,9 @@
     "id": 17,
     "criterio": "Manufactura y montaje electrónico",
     "puntos": 3,
-    "estado": "Pendiente",
+    "estado": "Parcial",
     "seccion": "electronica-rubrica",
-    "cierre": "Adjuntar evidencia de soldadura y tarjeta terminada."
+    "cierre": "Hay foto de la tarjeta en placa perforada; falta evidencia de soldadura, correcciones y tarjeta final."
   },
   {
     "id": 18,
@@ -195,9 +195,9 @@
     "id": 25,
     "criterio": "Integración física de subsistemas",
     "puntos": 3,
-    "estado": "Pendiente",
+    "estado": "Parcial",
     "seccion": "integracion-rubrica",
-    "cierre": "Añadir fotos de cableado, alimentación y sujeciones."
+    "cierre": "Hay fotos de integración neumática; faltan cableado, alimentación y sujeciones en el robot."
   },
   {
     "id": 26,
