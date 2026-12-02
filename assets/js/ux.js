@@ -108,6 +108,29 @@
     on.parentElement.appendChild(ol);
   }
 
+
+  /* ---------- Tortuga que camina al entrar por primera vez (una vez por sesión) ---------- */
+  (function () {
+    if (reduce) return;
+    try { if (sessionStorage.getItem('tortuga')) return; sessionStorage.setItem('tortuga', '1'); } catch (e) {}
+    const el = document.createElement('div'); el.className = 'turtle-walk'; el.setAttribute('aria-hidden', 'true');
+    const flip = (cls, x, y, rx, ry, rot) => `<ellipse class="fl ${cls}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5c8f45" transform-origin="${x - rx} ${y}" style="transform-origin:20% 50%" transform="rotate(${rot} ${x} ${y})"/>`;
+    el.innerHTML = `<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="sh" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#8fb85a"/><stop offset="1" stop-color="#3f6e3a"/></radialGradient></defs>
+      <path d="M24 50 L8 46 L8 54 Z" fill="#5c8f45"/>
+      <g class="fl a"><ellipse cx="96" cy="12" rx="20" ry="7" fill="#5c8f45" transform="rotate(-30 96 12)"/></g>
+      <g class="fl b"><ellipse cx="96" cy="88" rx="20" ry="7" fill="#5c8f45" transform="rotate(30 96 88)"/></g>
+      <g class="fl b"><ellipse cx="38" cy="14" rx="14" ry="6" fill="#5c8f45" transform="rotate(-40 38 14)"/></g>
+      <g class="fl a"><ellipse cx="38" cy="86" rx="14" ry="6" fill="#5c8f45" transform="rotate(40 38 86)"/></g>
+      <g class="head"><ellipse cx="118" cy="50" rx="13" ry="10" fill="#6fa04e"/><circle cx="123" cy="46" r="2.2" fill="#14301f"/><circle cx="123" cy="54" r="2.2" fill="#14301f"/></g>
+      <ellipse cx="68" cy="50" rx="42" ry="32" fill="url(#sh)" stroke="#2c5a34" stroke-width="2"/>
+      <path d="M68 38 L80 47 L75 61 L61 61 L56 47 Z" fill="#2f5d3a" stroke="#1d3f27" stroke-width="1.5"/>
+      <g stroke="#1d3f27" stroke-width="1.4" fill="#4a7d44"><path d="M68 38 L68 22 L86 28 L80 47Z"/><path d="M68 38 L68 22 L50 28 L56 47Z"/><path d="M80 47 L98 46 L100 60 L75 61Z"/><path d="M56 47 L38 46 L36 60 L61 61Z"/><path d="M61 61 L75 61 L72 77 L64 77Z"/></g>
+    </svg>`;
+    el.style.setProperty('--dur', Math.max(8, Math.min(16, innerWidth / 110)) + 's');
+    document.body.appendChild(el); el.addEventListener('animationend', e => { if (e.target === el) el.remove(); });
+  })();
+
   /* ---------- Mejoras por página ---------- */
   function enhance() {
     main.classList.remove('fade'); void main.offsetWidth; main.classList.add('fade');
