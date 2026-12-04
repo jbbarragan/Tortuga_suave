@@ -94,3 +94,9 @@ Por separado, durante las pruebas del accionamiento con DRV8833 el equipo observ
 ### Aprendizaje de diseño
 
 Los moldes y canales se desarrollaron por prueba y error. No se contaba con conocimiento previo de simulación de fluidos; esa herramienta habría sido útil para estudiar los flujos y orientar los canales desde una primera etapa. El modelo cinemático de MATLAB no sustituye ese análisis. Estos ensayos condujeron a la geometría que se presenta a continuación.
+
+## Último error encontrado: abombamiento del cople
+
+<div data-pending-video="assets/video/error_cople.mp4"><p><strong>error_cople — archivo pendiente de incorporar.</strong> Registro del abombamiento del cople de manguera pese al refuerzo.</p></div>
+
+Durante el inflado, el cople de manguera tiende a expandirse antes que la aleta. El equipo atribuye este comportamiento a la distribución de presiones; se conserva como el último error observado y como punto de mejora del circuito neumático.

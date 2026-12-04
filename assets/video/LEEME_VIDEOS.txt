@@ -1,4 +1,7 @@
-Archivos pendientes, no recibidos en esta revisión:
-aleta_armada.mp4 — funcionamiento final de una aleta.
-error_cople.mp4 — abombamiento del cople de manguera reforzado.
-Copiar los videos reales con estos nombres en assets/video/. El reporte los detecta automáticamente al abrir Prototipo final. No renombrar pruebas anteriores para hacerlas pasar por evidencia final.
+Colocar aquí los archivos reales, con estos nombres exactos:
+aleta_armada.mp4 -> Integración y resultados: prueba ensamblada con servos.
+error_cople.mp4 -> Iteraciones, errores y aprendizajes: último error del cople.
+La ruta desde la raíz del repositorio es assets/video/.
+Usar archivos MP4 reales (preferentemente H.264/AAC); no basta cambiar la extensión de otro formato.
+El reporte detecta los archivos y muestra reproductores con controles automáticamente.
+Subir los videos al repositorio y esperar a que termine GitHub Actions; recargar la página.

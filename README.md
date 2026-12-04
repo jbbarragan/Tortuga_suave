@@ -12,7 +12,7 @@ Preparación del sitio: `python3 scripts/preparar_pages.py`.
 
 ## Evidencias pendientes
 
-No se recibieron `aleta_armada` ni `error_cople` en el ZIP. Incorporar sus videos reales en `assets/video/aleta_armada.mp4` y `assets/video/error_cople.mp4`. La sección Prototipo final los mostrará automáticamente; mientras tanto mantiene un aviso visible. No se han sustituido por otros ensayos.
+No se recibieron `aleta_armada` ni `error_cople` en el ZIP. Incorporar sus videos reales en `assets/video/aleta_armada.mp4` y `assets/video/error_cople.mp4`. Las secciones Integración y resultados (aleta_armada) e Iteraciones, errores y aprendizajes (error_cople) los mostrarán automáticamente; mientras tanto mantiene un aviso visible. No se han sustituido por otros ensayos.
 
 ## Alcance
 

@@ -10,13 +10,9 @@ El cuerpo recibe una manguera y un cable multiconductor. Los cuatro mecanismos r
 
 ### Aleta armada
 
-<div data-pending-video="assets/video/aleta_armada.mp4"><p><strong>aleta_armada — archivo pendiente de incorporar.</strong> El equipo describe este video como muestra del funcionamiento final de una aleta. No estaba incluido en los archivos recibidos para esta revisión.</p></div>
+<div data-pending-video="assets/video/aleta_armada.mp4"><p><strong>aleta_armada — archivo pendiente de incorporar.</strong> Prueba de la aleta ensamblada con el accionamiento por servos.</p></div>
 
-### Error en el cople
-
-<div data-pending-video="assets/video/error_cople.mp4"><p><strong>error_cople — archivo pendiente de incorporar.</strong> El equipo describe el abombamiento inicial del cople de manguera, aun con refuerzo. No estaba incluido en los archivos recibidos para esta revisión.</p></div>
-
-Las observaciones siguientes proceden del relato de ensayos del equipo; no se presentan como mediciones extraídas de los videos pendientes.
+Las observaciones siguientes proceden del relato de ensayos del equipo. El video documenta el montaje; no sustituye mediciones de fuerza o presión.
 
 ## Observaciones de diseño
 
