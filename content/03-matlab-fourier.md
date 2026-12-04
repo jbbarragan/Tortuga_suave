@@ -1,5 +1,7 @@
 # Simulación en MATLAB y series de Fourier
 
+> Antecedentes y ensayos de desarrollo. Esta sección no define el entregable final; la configuración vigente y los resultados están en [Prototipo final](#/integracion-rubrica).
+
 <p class="lead">Antes de moldear silicón conviene saber qué movimiento queremos. Para eso se reconstruyó en MATLAB la cinemática de la aleta a partir de la Figura 3 del artículo de 2023, representando los ángulos periódicos con series de Fourier.</p>
 
 ## Idea general

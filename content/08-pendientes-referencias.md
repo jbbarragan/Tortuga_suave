@@ -1,6 +1,6 @@
 # Trabajo pendiente y referencias
 
-Antes de ensayar en agua, comprobar el cierre de alimentación y la apertura de alivio en los cuatro mecanismos. Registrar tensión al extremo del cable, corriente simultánea, presión de suministro y respuesta de las aletas. Adjuntar el CAD del cople doble y una fotografía de detalle de las conexiones actuales. La vista general del [prototipo final](#/integracion-rubrica) ya está incorporada.
+Antes de ensayar en agua, comprobar el cierre de alimentación y la apertura de alivio en los cuatro mecanismos. Registrar tensión al extremo del cable, corriente simultánea, presión de suministro y respuesta de las aletas. Adjuntar el CAD del cople doble y los videos finales pendientes. La fotografía del mecanismo de dos válvulas ya se incorporó. Reducir las fugas y mejorar la fuerza disponible antes de afirmar capacidad de propulsión. La vista general del [prototipo final](#/integracion-rubrica) ya está incorporada.
 
 Las referencias siguientes se conservan del reporte recibido como bibliografía de la bioinspiración y la fabricación, no como validación del prototipo.
 

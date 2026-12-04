@@ -17,6 +17,18 @@
   }
 
   function decorate(root) {
+    root.querySelectorAll('[data-pending-video]').forEach(async box => {
+      const url = box.dataset.pendingVideo;
+      try {
+        const response = await fetch(url, {method:'HEAD'});
+        if (!response.ok || !box.isConnected) return;
+        const video = document.createElement('video');
+        video.controls = true; video.preload = 'metadata'; video.playsInline = true;
+        video.src = url; video.style.width = '100%';
+        video.setAttribute('aria-label', url.includes('error_cople') ? 'Ensayo del cople de manguera' : 'Funcionamiento final de una aleta');
+        box.replaceChildren(video);
+      } catch (_) { /* Keep the explicit missing-file notice. */ }
+    });
     const controls = root.querySelector('#rubric-controls');
     if (controls) {
       controls.innerHTML = `<label>Filtrar criterios <select id="rubric-filter"><option value="Todos">Todos</option><option>Documentado</option><option>Parcial</option><option>Pendiente</option></select></label> <button type="button" id="rubric-print">Imprimir matriz</button><p id="rubric-count" role="status"></p>`;

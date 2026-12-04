@@ -22,4 +22,4 @@ Llevar el control y la alimentación fuera del cuerpo cambia la integración: ha
 
 [Diagrama neumático](#/neumatica) · [Diagrama eléctrico](#/electronica-rubrica) · [Código](#/software-rubrica).
 
-El control es de lazo abierto. No se ha definido una realimentación que mida presión o posición durante el ciclo.
+El control es de lazo abierto. El sensor de presión se descartó por su límite reportado de 0.4 bar frente a 1.2 bar de uso. Se utilizan temporizaciones; no se mide presión ni posición durante el ciclo.

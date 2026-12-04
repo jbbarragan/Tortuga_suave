@@ -1,84 +1,72 @@
-# Un canal de mando
+# Control final por tiempos
 
-## 19–20. Programa y estados
+## 19–20. Programa, flujo y estados
 
-El programa maneja un único canal PWM. Esa salida se distribuye a los cuatro servos físicos: no se crea un arreglo de cuatro salidas ni una secuencia individual por aleta.
+La **ESP32-S3 Super Mini** utiliza GPIO4 como PWM común de los 4 servos que accionan las 8 válvulas. **La bomba permanece activa continuamente, alimentada externamente; no se utiliza DRV8833 ni se conmuta la bomba desde el firmware.** GPIO5 y GPIO6 ya no forman parte del control final.
 
-![Estados del programa](docs/flujo.svg)
+![Diagrama de flujo](docs/flujo.svg)
 
-Al encender, ordena alivio y espera. El comando `s` inicia empuje → alivio → empuje. El comando `x` detiene el ciclo y mantiene la orden de alivio. Si llegan juntos, el paro tiene prioridad. Un fallo reportado por la API PWM bloquea el ciclo hasta reiniciar; se debe cortar el suministro de aire y revisar el mecanismo.
+![Diagrama de estados](docs/estados.svg)
+
+El programa configura PWM a 50 Hz y 14 bits, ordena 90° y espera 5 s. Después repite automáticamente 0° durante 1 s y 90° durante 5 s. El cierre corresponde a la alimentación; el alivio se abre mediante el cople complementario. No hay comandos serie de inicio o paro.
+
+El código se adaptó al cambio final indicado por el equipo: se retiraron el mando AIN1/AIN2 y las funciones de encendido y apagado de bomba. Se conserva la temporización original de 1000 y 5000 ms; el comentario de 0.5 s se corrigió a 1 s. Si falla la configuración PWM, el programa se bloquea y solicita cortar el suministro externo: **ese fallo no apaga la bomba**. Tampoco se leen sensores ni se comprueban fallos de escritura PWM durante el ciclo.
 
 ## 21. Carga y operación
 
-1. Abrir `Aletas_ESP32S3/Aletas_ESP32S3.ino` en Arduino IDE y seleccionar la placa ESP32 concreta.
-2. Usar Arduino-ESP32 3.x. Confirmar `SERVO_PIN` contra el pinout de la placa.
-3. Ajustar `EMPUJE_US` y `ALIVIO_US` sin presión. Los valores 1000 y 1250 µs son puntos de partida para las posiciones nominales de 0° y 45°.
-4. Abrir el monitor serie a 115200 baudios. Enviar `s` para iniciar y `x` para parar.
-5. Ajustar `EMPUJE_MS` y `ALIVIO_MS` con las cuatro aletas conectadas. El suministro de aire se opera externamente.
+1. Abrir [Aletas_ESP32S3.ino](Aletas_ESP32S3/Aletas_ESP32S3.ino), seleccionar la ESP32-S3 utilizada y usar Arduino-ESP32 3.x.
+2. Confirmar GPIO4 y alinear los cuatro mecanismos para los pulsos de 500 y 1500 µs, sin forzar topes.
+3. Alimentar los servos desde su fuente regulada, con GND común a la ESP32. La bomba tiene alimentación externa continua durante el ensayo.
+4. Al iniciar o reiniciar el controlador, se esperan 5 s a 90° y comienza el ciclo automático de 6 s.
+5. Para detener el ensayo, cortar manualmente la alimentación de la bomba y descargar el circuito de manera controlada. Reiniciar o desconectar la ESP32 no detiene la bomba externa.
 
-Los cuatro acoples deben alinearse mecánicamente. Este programa no puede aplicar cuatro calibraciones diferentes a una sola señal. El paro serie tampoco es un paro físico de emergencia ni detecta una desconexión de USB.
+## Sensor descartado
+
+El equipo reporta un límite de medición de 0.4 bar para el sensor disponible, frente a los 1.2 bar de la aplicación. Se descartó como realimentación: su utilidad se habría reducido a detectar presencia de presión, sin medir el intervalo de trabajo. No se afirma que pudiera conectarse con seguridad a 1.2 bar, pues no se dispone de su ficha de sobrepresión. Se recurrió a tiempos fijos con `delay()` en lazo abierto.
 
 ## 22–24. Dependencias y fuente
 
-Se usa LEDC de Arduino-ESP32 3.x, sin biblioteca adicional de servos. [Documentación de Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html). No se afirma una prueba sobre hardware en esta entrega.
+Se utiliza LEDC, sin biblioteca adicional de servos: [API de Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html). Las dos ESP32-C3 de la estimación de costos son materiales del proyecto; el controlador final indicado es S3. La lógica se revisó, sin afirmar una compilación o ejecución física desde esta entrega.
 
 [Descargar programa completo](Aletas_ESP32S3/Aletas_ESP32S3.ino)
 
 ```cpp
 #include <Arduino.h>
-// Arduino-ESP32 3.x. Un PWM compartido por los CUATRO servos físicos.
-// GPIO4 es una propuesta: comprobar el pinout de la placa mini utilizada.
-constexpr uint8_t SERVO_PIN = 4;
-constexpr uint32_t PWM_HZ = 50;
-constexpr uint8_t PWM_BITS = 12;
-// Pulsos de partida, NO una calibración medida. Alinear los cuatro acoples.
-constexpr uint16_t EMPUJE_US = 1000;  // posición nominal 0 grados
-constexpr uint16_t ALIVIO_US = 1250;  // posición nominal 45 grados
-constexpr uint32_t EMPUJE_MS = 2000; // ajuste inicial, no dato experimental
-constexpr uint32_t ALIVIO_MS = 1500;
-// 90 grados NO participa: su función neumática no está definida.
-// La bomba se opera externamente; este programa no controla su potencia.
-enum State { REPOSO, EMPUJE, ALIVIO, FALLO };
-State state = REPOSO;
-uint32_t since = 0;
-bool attached = false;
-bool writePulse(uint16_t us) {
-  const uint32_t duty = (uint32_t(us) * ((1UL << PWM_BITS)-1) + 10000) / 20000;
-  return attached && ledcWrite(SERVO_PIN, duty);
-}
-void fault() {
-  state = FALLO;
-  if (attached) { ledcDetach(SERVO_PIN); attached = false; }
-  pinMode(SERVO_PIN, OUTPUT); digitalWrite(SERVO_PIN, LOW);
-  Serial.println("FALLO PWM: cortar suministro de aire y revisar. Reiniciar para recuperar.");
-}
-void enter(State next) {
-  if (state == FALLO) return;
-  if (!writePulse(next == EMPUJE ? EMPUJE_US : ALIVIO_US)) { fault(); return; }
-  state = next; since = millis();
-  Serial.println(next == EMPUJE ? "EMPUJE: central + lateral, cuatro aletas" :
-                 next == ALIVIO ? "ALIVIO: cuatro aletas" : "REPOSO: orden de alivio");
+
+// ESP32-S3 Super Mini: un PWM común para 4 servos / 8 válvulas.
+// La bomba permanece encendida desde su alimentación externa.
+// No se usa DRV8833 ni se conmuta la bomba desde la ESP32.
+constexpr uint8_t PIN_SERVO = 4;
+constexpr uint32_t SERVO_HZ = 50;
+constexpr uint8_t PWM_BITS = 14;
+constexpr uint32_t PWM_MAX = (1UL << PWM_BITS) - 1;
+
+// Ajustar a los servos y al cople; detener si fuerza un tope.
+constexpr uint32_t PULSO_0_US = 500;
+constexpr uint32_t PULSO_90_US = 1500;
+constexpr uint32_t TIEMPO_ABIERTO_MS = 1000;
+constexpr uint32_t TIEMPO_CERRADO_MS = 5000;
+
+void servoPulso(uint32_t microsegundos) {
+  const uint32_t duty =
+      ((uint64_t)microsegundos * PWM_MAX) / 20000UL;
+  ledcWrite(PIN_SERVO, duty);
 }
 void setup() {
   Serial.begin(115200);
-  attached = ledcAttach(SERVO_PIN, PWM_HZ, PWM_BITS);
-  if (!attached) { fault(); return; }
-  enter(REPOSO); // nunca inicia el inflado automáticamente
-  Serial.println("s: iniciar ciclo; x: detener en alivio. Bomba externa.");
+  if (!ledcAttach(PIN_SERVO, SERVO_HZ, PWM_BITS)) {
+    Serial.println("Error PWM. Cortar manualmente el suministro externo de aire.");
+    while (true) { delay(1000); }
+  }
+  servoPulso(PULSO_90_US);
+  delay(TIEMPO_CERRADO_MS);
 }
 void loop() {
-  bool start = false, stop = false;
-  while (Serial.available()) {
-    const char c = Serial.read();
-    start |= c == 's' || c == 'S';
-    stop  |= c == 'x' || c == 'X';
-  }
-  if (state == FALLO) return;
-  if (stop) { enter(REPOSO); return; } // paro domina un lote de comandos
-  if (start && state == REPOSO) enter(EMPUJE);
-  const uint32_t elapsed = uint32_t(millis() - since);
-  if (state == EMPUJE && elapsed >= EMPUJE_MS) enter(ALIVIO);
-  else if (state == ALIVIO && elapsed >= ALIVIO_MS) enter(EMPUJE);
+  // Alimentación abierta y alivio cerrado: 1 segundo.
+  servoPulso(PULSO_0_US);
+  delay(TIEMPO_ABIERTO_MS);
+  // Alimentación cerrada y alivio abierto: 5 segundos.
+  servoPulso(PULSO_90_US);
+  delay(TIEMPO_CERRADO_MS);
 }
-
 ```

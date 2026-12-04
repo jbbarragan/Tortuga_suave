@@ -1,41 +1,44 @@
-# Electrónica fuera del cuerpo
+# Electrónica y conexiones finales
 
 ## 13. Diagrama de alimentación y control
 
-![Conexión de cuatro servos con un PWM](docs/electronica.svg)
+![Diagrama eléctrico funcional final](docs/electronica.svg)
 
-La ESP32 y la electrónica de alimentación se ubican fuera de la tortuga. En el cuerpo permanecen los cuatro servos y sus mecanismos. Un solo cable reúne tres conductores funcionales: señal PWM, positivo de alimentación de servos y GND común. Una manguera independiente lleva aire al distribuidor.
+La ESP32-S3 Super Mini y las fuentes permanecen fuera del cuerpo. Un cable multiconductor lleva PWM, alimentación de servos y GND hacia los 4 servos; una manguera lleva aire al distribuidor de las 8 válvulas.
 
-**Una señal PWM no alimenta los servos.** Sus cables positivos se conectan a una fuente regulada adecuada a su modelo y los retornos a GND. La fuente y la ESP32 comparten la referencia de tierra. No alimentar los cuatro motores desde el pin de 3.3 V de la placa.
-
-| Conexión propuesta | Destino |
+| Conexión final | Destino / función |
 |---|---|
-| GPIO4 de ESP32 | Señal común a S1, S2, S3 y S4 |
-| Fuente de servos, positivo | V+ de los cuatro servos, en paralelo |
-| Fuente de servos, GND | GND de los cuatro servos y GND de ESP32 |
-| Manguera de entrada | Distribuidor neumático de cuatro ramas |
+| GPIO4 | Señal PWM compartida por S1, S2, S3 y S4; 50 Hz, 14 bits |
+| Fuente regulada de servos, V+ | Alimentación de los 4 servos en paralelo, según tensión de cada modelo |
+| GND de fuente de servos | Retornos de los 4 servos y GND de ESP32 |
+| Alimentación externa de bomba | Bomba encendida continuamente durante el ensayo |
+| GPIO5 y GPIO6 | Sin uso en el firmware final |
 
-GPIO4 es un pin propuesto y configurable, no una lectura de un pinout adjunto. Comprobar su disponibilidad en la placa mini concreta. Verificar también que el servo reconozca la señal de 3.3 V; si no, usar un adaptador de nivel en el módulo externo. El tendido y la capacidad de accionamiento de la señal se deben comprobar con los cuatro servos conectados.
+**El GPIO transmite señal, no alimenta los motores.** La bomba no depende de una salida de la ESP32 y permanece activa tanto durante el inflado como durante el cierre de las válvulas. El inventario incluye dos bombas; no se proporcionó el cableado individual de ambas ni se presupone un arreglo serie/paralelo.
 
-## 14. Componentes
+## 14–16. Componentes y alcance
 
-| Componente | Cantidad | Por definir / comprobar |
-|---|---|---|
-| ESP32 | 1, externa | Modelo exacto de placa y GPIO expuesto |
-| Servos | 4, uno por aleta | Modelo, tensión, corriente y recorrido |
-| Fuente regulada para servos | 1 rama externa | Capacidad para la corriente simultánea de los cuatro |
-| Cable al cuerpo | 1, multiconductor | Sección, longitud, caída de tensión y conectores |
-| Válvulas | 8 | Dos por servo, alimentación y alivio |
+| Elemento | Cantidad / alcance |
+|---|---|
+| Controlador final | ESP32-S3 Super Mini, externa |
+| Servos | 4, uno por aleta; la fotografía muestra un Steren MOT-135 |
+| Válvulas manuales | 8: cuatro de alimentación N/A y cuatro de alivio N/C |
+| Fuente de servos | Externa; dimensionada para la demanda simultánea de los 4 servos |
+| Bomba | Alimentación externa continua, independiente del PWM |
+| DRV8833 | Descartado; no pertenece al entregable final |
+| Sensor de presión | Descartado; no participa en el control final |
 
-## 15–16. Alcance del esquema
+El esquema es funcional y editable; no sustituye un PCB ni un plano de fabricación. La etiqueta del servo fotografiado indica 4.5–6 Vcc; verificar la tensión admisible en las cuatro unidades y la corriente de su fuente.
 
-El SVG es editable y representa la lógica de conexiones. No sustituye un esquemático de fabricación con componentes, protecciones, conectores y valores dimensionados. No se adjuntó un diseño de PCB ni se asignan modelos de drivers o sensores no confirmados.
+## Motivo para retirar el DRV8833
 
-## 17. Fotografías de desarrollo
+En las pruebas, el equipo observó un retardo de actuación asociado al accionamiento con DRV8833, descrito como saturación de los canales. La bomba no alcanzaba a introducir presión suficiente dentro de un ciclo. Por ello se retiró el driver y se decidió mantener la bomba activa en todo momento, temporizando únicamente las válvulas. Esta explicación recoge la observación experimental; no se dispone de trazas eléctricas que aíslen la causa del retardo.
 
-<figure><img src="assets/img/electronica_placa_2pisos.jpg" alt="Placa electrónica del desarrollo"><figcaption>Placa de una etapa previa del proyecto. La fotografía no documenta la ubicación final de la electrónica externa.</figcaption></figure>
-<figure><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Montaje de electrónica y suministro en banco"><figcaption>Montaje de banco conservado como registro del desarrollo.</figcaption></figure>
+## 17. Fotografías del desarrollo previo
 
-## 18. Pruebas por realizar
+<figure><img src="assets/img/electronica_placa_2pisos.jpg" alt="Electrónica de una etapa previa"><figcaption>Montaje previo; los componentes presentes no definen el circuito final.</figcaption></figure>
+<figure><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Montaje electrónico de banco"><figcaption>Ensayo de banco conservado como antecedente, anterior a la decisión de alimentar continuamente la bomba.</figcaption></figure>
 
-Medir tensión en el extremo del cable durante movimiento simultáneo, comprobar pulsos de 50 Hz, verificar calentamiento y registrar la respuesta de cada servo. Dimensionar fuente y cable con la corriente del modelo real; no se dispone de ese dato en el material recibido.
+## 18. Comprobaciones pendientes
+
+Registrar corriente simultánea, caída de tensión, calentamiento y pulsos reales; documentar la alimentación externa continua de bomba. La revisión del reporte no sustituye una prueba eléctrica del montaje.

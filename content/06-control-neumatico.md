@@ -1,29 +1,36 @@
 # Aire y movimiento
 
-<p class="lead">Un servo por aleta acciona dos válvulas acopladas: alimentación y alivio.</p>
+El entregable tiene **4 servos y 8 válvulas manuales**, en cuatro pares accionados mecánicamente. Una única señal PWM hace que las cuatro aletas reciban la misma orden, sin desfases.
 
-![Recorrido del aire](docs/arquitectura.svg)
+![Circuito neumático del entregable](docs/arquitectura.svg)
 
-## Un circuito que se repite cuatro veces
+## Arreglo de pares N/A y N/C
 
-La manguera que entra al cuerpo alimenta un distribuidor de cuatro ramas. Cada rama llega a la válvula de alimentación de una aleta. Después de esa válvula, una derivación une la vía central y la lateral que genera el empuje. La válvula de alivio descarga este circuito. El cople hace que ambas válvulas se muevan con un solo servo.
+Cada servo mueve una válvula de alimentación, dispuesta como normalmente abierta (N/A), y una de alivio, dispuesta como normalmente cerrada (N/C). Aquí N/A y N/C describen la referencia mecánica del par a 0°: entrada abierta y alivio cerrado. No implican un retorno automático por resorte al cortar energía.
 
-La otra vía lateral queda sin uso, aislada del suministro. No se conecta al distribuidor ni se representa como una cámara activa. La elección de lateral debe corresponder al montaje de cada aleta.
+| Conjunto | Servo | Válvulas acopladas | Destino |
+|---|---|---|---|
+| Aleta 1 | S1 | V1 alimentación N/A + V2 alivio N/C | Central + lateral activa |
+| Aleta 2 | S2 | V3 alimentación N/A + V4 alivio N/C | Central + lateral activa |
+| Aleta 3 | S3 | V5 alimentación N/A + V6 alivio N/C | Central + lateral activa |
+| Aleta 4 | S4 | V7 alimentación N/A + V8 alivio N/C | Central + lateral activa |
 
-## Secuencia común
+Una manguera llega al distribuidor de cuatro ramas. En cada rama la alimentación se divide hacia la vía central y la lateral que produce el empuje. El alivio descarga las dos vías. La otra lateral queda aislada y sin uso.
 
-| Fase | Posición nominal del servo | Alimentación | Alivio | Vías activas |
-|---|---|---|---|---|
-| Empuje | 0° | Abierta | Cerrado | Central y lateral se inflan juntas |
-| Retorno | 45° | Cerrada | Abierto | Central y lateral descargan juntas |
-| Reposo / paro por software | 45° | Cerrada | Abierto | Orden de descarga mantenida |
+## Ciclo final temporizado
 
-Las cuatro aletas reciben estas fases simultáneamente. La posición de 90° no se utiliza porque no se ha definido su función en este cople. Los estados de la tabla son la función requerida del montaje: hay que verificar que las manetas realmente corten la alimentación y abran el alivio en las posiciones indicadas.
+| Etapa | Servo / pulso | Bomba | Alimentación | Alivio | Duración |
+|---|---|---|---|---|---|
+| Arranque | 90° / 1500 µs | Encendida continuamente | Cerrada | Abierto por el cople | 5 s, una vez |
+| Inflado | 0° / 500 µs | Encendida continuamente | Abierta | Cerrado | 1 s |
+| Cierre y descarga | 90° / 1500 µs | Encendida continuamente | Cerrada | Abierto por el cople | 5 s |
 
-El programa propone 2 s de empuje y 1.5 s de alivio. Son valores editables de puesta en marcha, no tiempos obtenidos experimentalmente. No hay retención de una vía mientras se descarga otra.
+La bomba permanece activa en todas las etapas; el DRV8833 se descartó por el retardo observado en las pruebas. El ciclo solo abre y cierra las válvulas.
 
-## Montaje y ajuste
+Después del arranque, las últimas dos etapas se repiten automáticamente: periodo de 6 s. El programa manda posiciones, pero no mide la apertura efectiva de las válvulas. La alineación del cople debe producir esta inversión complementaria en los cuatro pares.
 
-Alinear los cuatro horns y acoples para que el mismo pulso produzca las mismas posiciones. Una salida común no permite corregir por software un servo invertido o un desfase mecánico individual. Comprobar primero sin presión y después registrar el inflado y la descarga con suministro controlado.
+## Resultado a 1.2 bar
 
-La bomba y su alimentación permanecen fuera. El firmware entregado gobierna únicamente los servos: no asigna un driver, una segunda bomba ni un escape solenoide que no estén definidos en esta configuración. La descarga real depende del mecanismo; perder alimentación no garantiza que una válvula quede abierta.
+El equipo reporta pérdidas considerables en las válvulas manuales accionadas por servo a la presión utilizada de **1.2 bar**. Esto impide que, en todos los ciclos, se inflen correctamente los dos canales en paralelo. Compartir el mando no garantiza una deformación idéntica si hay fugas o diferencias mecánicas.
+
+El cople de manguera, aun reforzado, tiende a abombarse antes que la aleta. El equipo atribuye este comportamiento a la distribución de presiones; no se dispone de una medición local de presión o de una simulación de flujo que cuantifique el efecto.

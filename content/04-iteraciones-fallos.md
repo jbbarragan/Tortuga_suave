@@ -1,5 +1,7 @@
 # Iteraciones, fallos y aprendizajes
 
+> Antecedentes y ensayos de desarrollo. Esta sección no define el entregable final; la configuración vigente y los resultados están en [Prototipo final](#/integracion-rubrica).
+
 
 <p class="lead">Documentar lo que no funcionó es parte del resultado. La primera aleta falló por dos decisiones de fabricación, y de esas fallas salió el diseño actual.</p>
 
@@ -72,3 +74,17 @@ La flexión en arco confirma que una vía continua puede doblar la aleta.
 | La aleta no flexionaba | Cubos que rigidizaban y repartían el aire en celdas | Vías continuas, desfasadas, sin cámaras de cubos |
 | Prueba solo con un banco fijo | Electroválvulas y regulador de laboratorio, sin secuencia | Electrónica propia con válvulas de servo y secuencia automática ([sección 06](#/neumatica)) |
 
+
+## Observaciones de diseño
+
+A 1.2 bar, las válvulas manuales accionadas por los servos presentan pérdidas considerables. No en todos los casos se consigue inflar simultáneamente la vía central y la lateral necesarias para el empuje. Además, el cople de manguera se infla primero pese al refuerzo, según la observación del equipo atribuida a la distribución de presiones.
+
+Aunque la aleta alcanza la deformación prevista cuando se infla correctamente, **no genera fuerza suficiente para mover el contenido del conjunto**. Se obtuvo actuación de la aleta, pero no se alcanzó el objetivo de propulsar la tortuga con su carga. No se dispone de una fuerza medida en newtons ni de curvas de presión o caudal.
+
+Los moldes y sus canales se desarrollaron por prueba y error. Durante el proyecto no se contó con conocimiento previo de simulación de fluidos; esa herramienta habría sido útil para estudiar los flujos y orientar la geometría de los canales desde una primera etapa. La reconstrucción cinemática de MATLAB no constituye una simulación de fluidos.
+
+El sensor disponible, con límite de medición reportado de 0.4 bar, se descartó frente a los 1.2 bar de la aplicación. El control quedó en lazo abierto mediante temporizaciones, como se muestra en el firmware final de ESP32-S3 Super Mini.
+
+## Accionamiento de bomba descartado
+
+El DRV8833 se utilizó en pruebas previas. El equipo observó un retardo, descrito como saturación de los canales, que impedía introducir suficiente presión durante un ciclo. En el entregable final se retiró y la bomba permanece activa continuamente; la ESP32 solo temporiza los servos.

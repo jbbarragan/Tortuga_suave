@@ -1,5 +1,7 @@
 # Introducción a la robótica suave
 
+> Antecedentes y ensayos de desarrollo. Esta sección no define el entregable final; la configuración vigente y los resultados están en [Prototipo final](#/integracion-rubrica).
+
 <p class="lead">La robótica suave construye máquinas con materiales que se deforman como lo hacen los tejidos vivos. En lugar de articulaciones rígidas con motores, el movimiento surge de la deformación controlada del propio cuerpo.</p>
 
 ## Qué es

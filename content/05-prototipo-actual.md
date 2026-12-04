@@ -23,3 +23,5 @@ El cople del montaje actual mueve juntas la válvula de entrada y la de alivio. 
 El STL y el OpenSCAD recibidos representan el acople previo. No se ha adjuntado el CAD del cople doble indicado por el equipo. Antes de fabricarlo desde estos archivos deben comprobarse la geometría, las dos manetas y el recorrido útil.
 
 [Ver el circuito neumático](#/neumatica).
+
+<figure><img src="assets/img/cople_doble_final.webp" alt="Cople doble final"><figcaption>Arreglo final por pares: alimentación N/A y alivio N/C, accionadas por un servo. Cuatro mecanismos, ocho válvulas.</figcaption></figure>

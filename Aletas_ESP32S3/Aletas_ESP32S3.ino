@@ -1,55 +1,38 @@
 #include <Arduino.h>
-// Arduino-ESP32 3.x. Un PWM compartido por los CUATRO servos físicos.
-// GPIO4 es una propuesta: comprobar el pinout de la placa mini utilizada.
-constexpr uint8_t SERVO_PIN = 4;
-constexpr uint32_t PWM_HZ = 50;
-constexpr uint8_t PWM_BITS = 12;
-// Pulsos de partida, NO una calibración medida. Alinear los cuatro acoples.
-constexpr uint16_t EMPUJE_US = 1000;  // posición nominal 0 grados
-constexpr uint16_t ALIVIO_US = 1250;  // posición nominal 45 grados
-constexpr uint32_t EMPUJE_MS = 2000; // ajuste inicial, no dato experimental
-constexpr uint32_t ALIVIO_MS = 1500;
-// 90 grados NO participa: su función neumática no está definida.
-// La bomba se opera externamente; este programa no controla su potencia.
-enum State { REPOSO, EMPUJE, ALIVIO, FALLO };
-State state = REPOSO;
-uint32_t since = 0;
-bool attached = false;
-bool writePulse(uint16_t us) {
-  const uint32_t duty = (uint32_t(us) * ((1UL << PWM_BITS)-1) + 10000) / 20000;
-  return attached && ledcWrite(SERVO_PIN, duty);
-}
-void fault() {
-  state = FALLO;
-  if (attached) { ledcDetach(SERVO_PIN); attached = false; }
-  pinMode(SERVO_PIN, OUTPUT); digitalWrite(SERVO_PIN, LOW);
-  Serial.println("FALLO PWM: cortar suministro de aire y revisar. Reiniciar para recuperar.");
-}
-void enter(State next) {
-  if (state == FALLO) return;
-  if (!writePulse(next == EMPUJE ? EMPUJE_US : ALIVIO_US)) { fault(); return; }
-  state = next; since = millis();
-  Serial.println(next == EMPUJE ? "EMPUJE: central + lateral, cuatro aletas" :
-                 next == ALIVIO ? "ALIVIO: cuatro aletas" : "REPOSO: orden de alivio");
+
+// ESP32-S3 Super Mini: un PWM común para 4 servos / 8 válvulas.
+// La bomba permanece encendida desde su alimentación externa.
+// No se usa DRV8833 ni se conmuta la bomba desde la ESP32.
+constexpr uint8_t PIN_SERVO = 4;
+constexpr uint32_t SERVO_HZ = 50;
+constexpr uint8_t PWM_BITS = 14;
+constexpr uint32_t PWM_MAX = (1UL << PWM_BITS) - 1;
+
+// Ajustar a los servos y al cople; detener si fuerza un tope.
+constexpr uint32_t PULSO_0_US = 500;
+constexpr uint32_t PULSO_90_US = 1500;
+constexpr uint32_t TIEMPO_ABIERTO_MS = 1000;
+constexpr uint32_t TIEMPO_CERRADO_MS = 5000;
+
+void servoPulso(uint32_t microsegundos) {
+  const uint32_t duty =
+      ((uint64_t)microsegundos * PWM_MAX) / 20000UL;
+  ledcWrite(PIN_SERVO, duty);
 }
 void setup() {
   Serial.begin(115200);
-  attached = ledcAttach(SERVO_PIN, PWM_HZ, PWM_BITS);
-  if (!attached) { fault(); return; }
-  enter(REPOSO); // nunca inicia el inflado automáticamente
-  Serial.println("s: iniciar ciclo; x: detener en alivio. Bomba externa.");
+  if (!ledcAttach(PIN_SERVO, SERVO_HZ, PWM_BITS)) {
+    Serial.println("Error PWM. Cortar manualmente el suministro externo de aire.");
+    while (true) { delay(1000); }
+  }
+  servoPulso(PULSO_90_US);
+  delay(TIEMPO_CERRADO_MS);
 }
 void loop() {
-  bool start = false, stop = false;
-  while (Serial.available()) {
-    const char c = Serial.read();
-    start |= c == 's' || c == 'S';
-    stop  |= c == 'x' || c == 'X';
-  }
-  if (state == FALLO) return;
-  if (stop) { enter(REPOSO); return; } // paro domina un lote de comandos
-  if (start && state == REPOSO) enter(EMPUJE);
-  const uint32_t elapsed = uint32_t(millis() - since);
-  if (state == EMPUJE && elapsed >= EMPUJE_MS) enter(ALIVIO);
-  else if (state == ALIVIO && elapsed >= ALIVIO_MS) enter(EMPUJE);
+  // Alimentación abierta y alivio cerrado: 1 segundo.
+  servoPulso(PULSO_0_US);
+  delay(TIEMPO_ABIERTO_MS);
+  // Alimentación cerrada y alivio abierto: 5 segundos.
+  servoPulso(PULSO_90_US);
+  delay(TIEMPO_CERRADO_MS);
 }

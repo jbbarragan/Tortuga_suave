@@ -1,0 +1,4 @@
+Archivos pendientes, no recibidos en esta revisión:
+aleta_armada.mp4 — funcionamiento final de una aleta.
+error_cople.mp4 — abombamiento del cople de manguera reforzado.
+Copiar los videos reales con estos nombres en assets/video/. El reporte los detecta automáticamente al abrir Prototipo final. No renombrar pruebas anteriores para hacerlas pasar por evidencia final.

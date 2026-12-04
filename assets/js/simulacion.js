@@ -1,26 +1,27 @@
 (() => {
-  const DURATION = [2, 1.5], TOTAL = 3.5;
+  const DURATION = [1, 5], TOTAL = 6;
+  let startup = true, startupTime = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let running = !reduce, t = 0, last = performance.now(), scene, camera, renderer, controls, shell;
   const fins=[], channels=[], servoArms=[];
   const $=id=>document.getElementById(id);
   $('rows').innerHTML=Array.from({length:4},(_,i)=>`<tr><td>A${i+1} / S${i+1}</td><td class="central"></td><td class="lateral"></td><td>Sin uso</td></tr>`).join('');
-  function phase(){return t < DURATION[0] ? 0 : 1;}
+  function phase(){return startup ? 2 : (t < DURATION[0] ? 0 : 1);}
   function updateUI(){
-    const p=phase(), text=p===0?'Inflado':'Descarga';
-    $('phase').textContent=p===0?'Empuje':'Alivio';
-    $('command').textContent=p===0?'0° nominal · 1000 µs iniciales':'45° nominal · 1250 µs iniciales';
-    $('time').textContent=`${t.toFixed(2)} / ${TOTAL.toFixed(2)} s`;
+    const p=phase(), text=p===2?'Espera / descarga':p===0?'Inflado':'Descarga';
+    $('phase').textContent=p===2?'Espera inicial':p===0?'Inflado':'Cierre / descarga';
+    $('command').textContent=p===0?'0° · 500 µs · bomba activa':'90° · 1500 µs · bomba activa';
+    $('time').textContent=startup ? `Arranque: ${startupTime.toFixed(2)} / 5.00 s` : `${t.toFixed(2)} / ${TOTAL.toFixed(2)} s`;
     $('cursor').style.left=`${t/TOTAL*100}%`;
     document.querySelectorAll('.central,.lateral').forEach(c=>{c.textContent=text;c.style.color=p===0?'#526f30':'#61706a';});
     $('play').textContent=running?'Pausar':'Continuar';
   }
   $('play').onclick=()=>{running=!running;last=performance.now();updateUI();};
-  $('step').onclick=()=>{running=false;t=phase()===0?DURATION[0]:0;updateUI();};
-  $('reset').onclick=()=>{t=0;running=!reduce;last=performance.now();updateUI();};
+  $('step').onclick=()=>{running=false;t=phase()===0?DURATION[0]:0;startup=false;updateUI();};
+  $('reset').onclick=()=>{t=0;startup=true;startupTime=0;running=!reduce;last=performance.now();updateUI();};
   $('shell').onchange=e=>{if(shell){shell.material.opacity=e.target.checked?.16:1;shell.material.depthWrite=!e.target.checked;}};
   // A single phase and deformation value is applied to ALL four fins.
-  window.turtleState=()=>({time:t,phase:phase(),running,servos:4,pwmChannels:1,aletas:Array.from({length:4},()=>({phase:phase(),central:true,lateral:true,third:false}))});
+  window.turtleState=()=>({time:t,phase:phase(),running,servos:4,pwmChannels:1,valves:8,pumpOn:true,startup,startupTime,servoAngle:phase()===0?0:90,aletas:Array.from({length:4},()=>({phase:phase(),central:true,lateral:true,third:false}))});
   function mesh(geometry,color){return new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,roughness:.8}));}
   function tube(points,color,radius=.025){
     const m=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),32,radius,7,false),color);scene.add(m);return m;
@@ -54,6 +55,11 @@
         const ch=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),20,.027,6,false),j===2?0x7f8b7b:0xc5a25a);pivot.add(ch);if(j<2)channels.push(ch);
       }
       const servo=mesh(new THREE.BoxGeometry(.28,.22,.3),0x364e50);servo.position.set(side*.75,.25,z);scene.add(servo);
+      // Two valve bodies per servo: four pairs / eight valves in total.
+      for(let v=0;v<2;v++){
+        const valve=mesh(new THREE.BoxGeometry(.15,.12,.16),v===0?0x6a8b77:0x867b66);
+        valve.position.set(side*(.51+v*.31),.12,z+.30);scene.add(valve);
+      }
       const horn=mesh(new THREE.BoxGeometry(.32,.035,.055),0xdfcf9d);horn.position.set(side*.75,.38,z);scene.add(horn);servoArms.push(horn);
       tube([[0,.03,1.25],[0,.02,z],[side*.75,.08,z]],0x768d75,.025);
       tube([[.12,.01,1.25],[.12,.01,z+.12],[side*.75,.13,z+.12]],0xb28c50,.012);
@@ -68,11 +74,14 @@
     new ResizeObserver(resize).observe($('stage'));resize();
   }catch(e){$('fallback').hidden=false;console.warn('Vista 3D no disponible:',e.message);}
   function frame(now){
-    const dt=Math.min((now-last)/1000,.1);last=now;if(running&&!document.hidden)t=(t+dt)%TOTAL;
-    const p=phase();const u=p===0?t/2:(t-2)/1.5;const smooth=u*u*(3-2*u);const q=p===0?smooth:1-smooth;
+    const dt=Math.min((now-last)/1000,.1);last=now;if(running&&!document.hidden){
+      if(startup){startupTime+=dt;if(startupTime>=5){startup=false;t=startupTime-5;}}
+      else t=(t+dt)%TOTAL;
+    }
+    const p=phase();const u=p===0?t/DURATION[0]:(t-DURATION[0])/DURATION[1];const smooth=u*u*(3-2*u);const q=p===2?0:p===0?smooth:1-smooth;
     for(const f of fins)f.pivot.rotation.z=f.side*(-.05-.5*q);
     for(const ch of channels)ch.material.color.setHex(p===0?0xc5a25a:0x7f9d8a);
-    servoArms.forEach(h=>h.rotation.y=p===0?0:Math.PI/4);
+    servoArms.forEach(h=>h.rotation.y=p===0?0:Math.PI/2);
     updateUI();if(renderer&&scene&&camera){controls.update();renderer.render(scene,camera);}requestAnimationFrame(frame);
   }
   updateUI();requestAnimationFrame(frame);
