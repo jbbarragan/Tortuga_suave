@@ -4,7 +4,7 @@ La primera iteración permitió observar movimientos en todos los ejes al variar
 
 Se logró la deformación de la aleta, pero no fuerza suficiente para desplazar el contenido del conjunto. Las pérdidas en las válvulas y el abombamiento del cople a 1.2 bar limitaron el inflado simultáneo de los canales. Por ello, el resultado se presenta como un prototipo de actuación con limitaciones de propulsión, sin atribuirle capacidad de nado demostrada.
 
-La electrónica inicialmente planteada quedó inconclusa y sin probar. El sistema final simplificó el control: sin sensor de presión, sin DRV8833 y con bomba continuamente activa. La ESP32-S3 mantiene un ciclo de válvulas de 1 s de inflado y 5 s de cierre/descarga, tras 5 s iniciales de espera.
+La electrónica inicialmente planteada quedó inconclusa. El sistema final simplificó el control: sin sensor de presión, sin DRV8833 y con bomba continuamente activa. La ESP32-S3 mantiene un ciclo de válvulas de 1 s de inflado y 5 s de cierre/descarga, tras 5 s iniciales de espera.
 
 ## Trabajo futuro
 

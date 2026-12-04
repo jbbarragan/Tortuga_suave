@@ -80,16 +80,16 @@ La flexión en arco confirma que una vía continua puede doblar la aleta.
 
 ## Electrónica planteada y no concluida
 
-Se planteó y comenzó a armar una electrónica propia, pero **ese montaje nunca se concluyó ni se probó**. Las fotografías siguientes documentan únicamente el avance de armado; no acreditan funcionamiento eléctrico ni corresponden a la electrónica del entregable final.
+Se planteó y comenzó a armar una electrónica propia, pero **ese montaje no se concluyó**. Las fotografías siguientes documentan únicamente el avance de armado; corresponden al planteamiento inconcluso, no a la electrónica del entregable final.
 
-<figure><img src="assets/img/electronica_placa_2pisos.jpg" alt="Montaje electrónico inconcluso de dos niveles"><figcaption>Electrónica planteada y parcialmente armada. El montaje no se concluyó ni se probó.</figcaption></figure>
-<figure><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Placa perforada del montaje electrónico inconcluso"><figcaption>Avance de armado sobre placa perforada, conservado como aprendizaje. No es evidencia de una electrónica funcional.</figcaption></figure>
+<figure><img src="assets/img/electronica_placa_2pisos.jpg" alt="Montaje electrónico inconcluso de dos niveles"><figcaption>Electrónica planteada y parcialmente armada. El montaje no se concluyó.</figcaption></figure>
+<figure><img src="assets/img/electronica_potencia_perfboard.jpg" alt="Placa perforada del montaje electrónico inconcluso"><figcaption>Avance de armado sobre placa perforada, conservado como aprendizaje. El montaje quedó inconcluso.</figcaption></figure>
 
 Se descartaron los sensores y otros elementos de ese planteamiento al simplificar el sistema final. En particular, el sensor de presión disponible tenía un límite de medición reportado de 0.4 bar frente a los 1.2 bar de la aplicación: no podía proporcionar la medición requerida y su utilidad se habría reducido a presencia de presión. No se considera apto para conectarlo a 1.2 bar sin conocer su tolerancia de sobrepresión. El control final recurrió a tiempos fijos, sin realimentación de presión.
 
 ### Accionamiento de bomba descartado
 
-Por separado, durante las pruebas del accionamiento con DRV8833 el equipo observó un retardo, descrito como saturación de los canales, que impedía introducir suficiente presión en un ciclo. Esa observación no implica que se haya probado la placa inconclusa de las fotografías. En la configuración final se retiró el driver y se mantuvo la bomba encendida continuamente; la ESP32 solo temporiza los servos.
+Por separado, durante las pruebas del accionamiento con DRV8833 el equipo observó un retardo, descrito como saturación de los canales, que impedía introducir suficiente presión en un ciclo. En la configuración final se retiró el driver y se mantuvo la bomba encendida continuamente; la ESP32 solo temporiza los servos.
 
 ### Aprendizaje de diseño
 

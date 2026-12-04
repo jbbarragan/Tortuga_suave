@@ -43,7 +43,7 @@ El STL y el OpenSCAD recibidos representan el acople previo. No se ha adjuntado 
 
 ## Registro de fabricación
 
-Las [iteraciones](#/iteraciones) reúnen fotos de los moldes, insertos y aletas. Completar el [registro de fabricación](registros/fabricacion.csv) con material, parámetros, mezcla y curado del ensayo real.
+Las [iteraciones](#/iteraciones) reúnen fotos de los moldes, insertos y aletas.
 
 ## Ensamblaje
 
