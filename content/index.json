@@ -2,7 +2,7 @@
   {
     "slug": "inicio",
     "file": "00-inicio.md",
-    "title": "Resumen, objetivo y metodología"
+    "title": "Proyecto y objetivos"
   },
   {
     "slug": "robotica-suave",
@@ -12,76 +12,46 @@
   {
     "slug": "bioingenieria",
     "file": "02-bioingenieria.md",
-    "title": "Fundamento biomecánico y bioinspiración"
+    "title": "Bioinspiración del movimiento"
   },
   {
     "slug": "matlab",
     "file": "03-matlab-fourier.md",
-    "title": "Modelado cinemático mediante Fourier"
+    "title": "Referencia cinemática en MATLAB"
   },
   {
     "slug": "iteraciones",
     "file": "04-iteraciones-fallos.md",
-    "title": "Iteraciones de fabricación y análisis de fallos"
+    "title": "Iteraciones, errores y aprendizajes"
   },
   {
     "slug": "prototipo",
     "file": "05-prototipo-actual.md",
-    "title": "Geometría y fabricación del prototipo"
+    "title": "Geometría y fabricación"
   },
   {
     "slug": "neumatica",
     "file": "06-control-neumatico.md",
-    "title": "Arquitectura de control neumático"
+    "title": "Control neumático y programación"
   },
   {
     "slug": "simulacion",
     "file": "07-simulacion-secuencia.md",
-    "title": "Simulación del ciclo de actuación"
+    "title": "Simulación del ciclo"
   },
   {
-    "slug": "pendientes",
-    "file": "08-pendientes-referencias.md",
-    "title": "Trabajo futuro y referencias"
-  },
-  {
-    "slug": "evaluacion",
-    "file": "15-matriz-rubrica.md",
-    "title": "Matriz de los 31 criterios"
-  },
-  {
-    "slug": "concepto-rubrica",
-    "file": "09-concepto-rubrica.md",
-    "title": "1. Concepto y definición"
-  },
-  {
-    "slug": "mecanica-rubrica",
-    "file": "10-mecanica-rubrica.md",
-    "title": "2. Mecánica y fabricación"
-  },
-  {
-    "slug": "electronica-rubrica",
-    "file": "11-electronica-rubrica.md",
-    "title": "3. Electrónica"
-  },
-  {
-    "slug": "software-rubrica",
-    "file": "12-software-rubrica.md",
-    "title": "4. Programación e interfaz"
-  },
-  {
-    "slug": "integracion-rubrica",
-    "file": "13-integracion-rubrica.md",
-    "title": "5. Integración y pruebas"
-  },
-  {
-    "slug": "conclusiones-rubrica",
-    "file": "14-conclusiones-rubrica.md",
-    "title": "6. Conclusiones y entrega"
+    "slug": "resultados",
+    "file": "08-resultados.md",
+    "title": "Integración y resultados"
   },
   {
     "slug": "costos",
-    "file": "16-costos.md",
-    "title": "Estimación de costos y agradecimiento"
+    "file": "09-costos.md",
+    "title": "Costos y agradecimiento"
+  },
+  {
+    "slug": "conclusiones",
+    "file": "10-conclusiones-referencias.md",
+    "title": "Conclusiones y referencias"
   }
 ]

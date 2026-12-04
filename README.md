@@ -21,3 +21,11 @@ Se documentan observaciones del equipo a 1.2 bar: pérdidas en válvulas, abomba
 Costo estimado: $6,000 MXN; $3,600 en partidas con importe indicado y $2,400 restantes agrupados para Ecoflex y PLA sin inventar precios individuales. Se agradece a Janet López. Las dos C3 del inventario se distinguen de la S3 final.
 
 La revisión no ejecuta el firmware en hardware. Un fallo o reset de ESP32 no apaga la bomba externa.
+
+## Identificación corregida de los modelos
+
+Inserto azul cilíndrico: primera iteración, demostró movimiento multieje según presión por vía. Aleta sobre molde naranja: modelo final confirmado por el equipo. Se reutiliza su fotografía original de mayor resolución; se conserva también la referencia recién aportada.
+
+## Organización del reporte
+
+Una sola secuencia de 11 capítulos: proyecto, fundamentos, bioinspiración, MATLAB, aprendizajes, fabricación, control, simulación, resultados, costos y conclusiones. Se elimina la matriz de evaluación y se integran los contenidos antes duplicados. La electrónica de las fotografías quedó inconclusa y no se probó; se documenta únicamente en aprendizajes.

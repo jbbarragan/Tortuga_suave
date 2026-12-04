@@ -1,5 +1,5 @@
 VERIFICACIÓN — 2026-12-04
-17 secciones, 31 criterios, 100 puntos posibles; enlaces locales válidos.
+11 secciones con una secuencia narrativa única; enlaces locales válidos.
 Recursos HTML/CSS y sintaxis SVG comprobados.
 Firmware mostrado coincide con el .ino descargable.
 Sintaxis JavaScript comprobada con Node.
@@ -14,3 +14,5 @@ Chromium no está operativo; no se realizó inspección del sitio en navegador.
 GitHub Actions no se ejecutó remotamente.
 Videos aleta_armada y error_cople no recibidos: espacios preparados con aviso.
 Observaciones experimentales tomadas del reporte del equipo, sin inventar mediciones.
+
+Reorganización: matriz y capítulos duplicados eliminados; fotos de electrónica solo en errores y aprendizajes, identificadas como montaje inconcluso y no probado.

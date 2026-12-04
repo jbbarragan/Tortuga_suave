@@ -29,26 +29,6 @@
         box.replaceChildren(video);
       } catch (_) { /* Keep the explicit missing-file notice. */ }
     });
-    const controls = root.querySelector('#rubric-controls');
-    if (controls) {
-      controls.innerHTML = `<label>Filtrar criterios <select id="rubric-filter"><option value="Todos">Todos</option><option>Documentado</option><option>Parcial</option><option>Pendiente</option></select></label> <button type="button" id="rubric-print">Imprimir matriz</button><p id="rubric-count" role="status"></p>`;
-      const rows = [...root.querySelectorAll('tbody tr')];
-      const filter = controls.querySelector('select');
-      const apply = () => {
-        let visible = 0;
-        rows.forEach(row => {
-          const show = filter.value === 'Todos' || row.cells[3].textContent.trim() === filter.value;
-          row.hidden = !show; if (show) visible++;
-        });
-        controls.querySelector('#rubric-count').textContent = `${visible} de ${rows.length} criterios visibles. Puntos posibles, no calificación asignada.`;
-      };
-      filter.addEventListener('change', apply); apply();
-      controls.querySelector('button').addEventListener('click', () => {
-        const previous = filter.value;
-        filter.value = 'Todos'; apply(); window.print();
-        filter.value = previous; apply();
-      });
-    }
     // Tablas con scroll horizontal
     root.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.appendChild(t); });
     // Normalización editorial de elementos visuales y pies de figura.

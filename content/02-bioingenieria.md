@@ -1,6 +1,6 @@
 # Bioingeniería: la aleta de la tortuga marina
 
-> Antecedentes y ensayos de desarrollo. Esta sección no define el entregable final; la configuración vigente y los resultados están en [Prototipo final](#/integracion-rubrica).
+> Antecedentes y ensayos de desarrollo. Esta sección no define el entregable final; la configuración vigente y los resultados están en [Prototipo final](#/resultados).
 
 <p class="lead">La bioingeniería aplica principios de ingeniería a sistemas vivos, y en su vertiente de bioinspiración toma de la naturaleza soluciones ya optimizadas por evolución. Aquí la fuente de inspiración es el aleteo de la tortuga marina.</p>
 
