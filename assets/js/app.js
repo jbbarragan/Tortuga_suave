@@ -24,7 +24,18 @@
         if (!response.ok || !box.isConnected) return;
         const video = document.createElement('video');
         video.controls = true; video.preload = 'metadata'; video.playsInline = true;
-        video.src = url; video.style.width = '100%';
+        video.defaultMuted = true;
+        video.muted = true;
+        video.volume = 0;
+        video.setAttribute('muted', '');
+        // Keep these report clips silent even if native controls toggle audio.
+        video.addEventListener('volumechange', () => {
+          if (!video.muted) video.muted = true;
+          if (video.volume !== 0) video.volume = 0;
+        });
+        video.className = 'report-evidence-video';
+        box.classList.add('report-evidence-player');
+        video.src = url;
         video.setAttribute('aria-label', url.includes('error_cople') ? 'Ensayo del cople de manguera' : 'Funcionamiento final de una aleta');
         box.replaceChildren(video);
       } catch (_) { /* Keep the explicit missing-file notice. */ }
